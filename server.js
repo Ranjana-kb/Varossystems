@@ -57,13 +57,14 @@ const BLOCKED_ROOT_FILES = new Set([
   'run_build_and_verify.js',
   'package.json',
   'package-lock.json',
+  'netlify.toml',
   '.env',
   '.env.example',
   '.gitignore',
   'README.md'
 ]);
 
-const BLOCKED_PREFIXES = ['/api/', '/lib/', '/scripts/', '/.git/', '/node_modules/', '/.env'];
+const BLOCKED_PREFIXES = ['/api/', '/lib/', '/netlify/', '/scripts/', '/.git/', '/node_modules/', '/.env'];
 
 function resolveSafeStaticPath(urlPathname) {
   let decodedPath;

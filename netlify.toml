@@ -1,0 +1,25 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/leads"
+  to = "/.netlify/functions/leads"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/leads/health"
+  to = "/.netlify/functions/leads/health"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/leads/*"
+  to = "/.netlify/functions/leads/:splat"
+  status = 200
+  force = true
+
