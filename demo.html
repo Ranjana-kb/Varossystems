@@ -152,10 +152,6 @@
             </div>
           </div>
 
-          <div class="demo-preview-notice">
-            <strong>Interactive Demonstration Notice:</strong> This booking form is ready for integration with your CRM or webhook endpoint. In this demonstration, demo requests are validated and confirmed locally.
-          </div>
-
           <form id="contactDemoForm" onsubmit="handleContactSubmit(event)">
             <div class="form-grid">
               <div class="field">
@@ -503,6 +499,7 @@
     });
   </script>
 
+  <script src="assets/js/lead-forms.js"></script>
 
 
   <script>
@@ -568,12 +565,24 @@
 
     function handleContactSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('contactDemoForm');
+      const name = document.getElementById('contactName');
+      const email = document.getElementById('contactEmail');
+      const phone = document.getElementById('contactPhone');
+      const company = document.getElementById('contactCompany');
+      const volume = document.getElementById('orderVolume');
+      const interest = document.getElementById('contactInterest');
       const date = document.getElementById('demoDate');
       const mode = document.getElementById('demoMeetingMode');
       const time = document.getElementById('demoTime');
       const country = document.getElementById('contactCountry');
       const address = document.getElementById('contactAddress');
+      const message = document.getElementById('contactMessage');
 
+      if (name && !name.value.trim()) { name.focus(); return; }
+      if (email && !email.value.trim()) { email.focus(); return; }
+      if (phone && !phone.value.trim()) { phone.focus(); return; }
+      if (company && !company.value.trim()) { company.focus(); return; }
       if (date && !date.value.trim()) {
         date.focus();
         return;
@@ -594,18 +603,43 @@
         address.focus();
         return;
       }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
+
       const status = document.getElementById('contactStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Demo Walkthrough Scheduled!',
-          'Thank you for booking a tailored walkthrough with WatsBuy. Our team has received your schedule preferences and will send a calendar invitation and meeting link to your email and WhatsApp shortly.',
-          'DEMO CONFIRMED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Schedule Your Platform Demo',
+        fields: {
+          contactName: name ? name.value.trim() : '',
+          contactEmail: email ? email.value.trim() : '',
+          contactPhone: phone ? phone.value.trim() : '',
+          contactCompany: company ? company.value.trim() : '',
+          orderVolume: volume ? volume.value.trim() : '',
+          contactInterest: interest ? interest.value.trim() : '',
+          demoDate: date ? date.value.trim() : '',
+          demoMeetingMode: mode ? mode.value.trim() : '',
+          demoTime: time ? time.value.trim() : '',
+          contactCountry: country ? country.value.trim() : '',
+          contactAddress: address ? address.value.trim() : '',
+          contactMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Demo Walkthrough Scheduled!',
+              'Thank you for booking a tailored walkthrough with WatsBuy. Our team has received your schedule preferences and will send a calendar invitation and meeting link to your email and WhatsApp shortly.',
+              'DEMO CONFIRMED'
+            );
+          }
+        }
+      });
     }
   </script>
 

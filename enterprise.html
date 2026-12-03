@@ -501,23 +501,60 @@
     });
   </script>
 
+  <script src="assets/js/lead-forms.js"></script>
 
 
   <script>
     function handleEnterpriseSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('enterpriseLeadForm');
+      const name = document.getElementById('enterpriseName');
+      const company = document.getElementById('enterpriseCompany');
+      const email = document.getElementById('enterpriseEmail');
+      const phone = document.getElementById('enterprisePhone');
+      const country = document.getElementById('enterpriseCountry');
+      const volume = document.getElementById('enterpriseVolume');
+      const requirements = document.getElementById('enterpriseRequirements');
+      const details = document.getElementById('enterpriseDetails');
+
+      if (name && !name.value.trim()) { name.focus(); return; }
+      if (company && !company.value.trim()) { company.focus(); return; }
+      if (email && !email.value.trim()) { email.focus(); return; }
+      if (phone && !phone.value.trim()) { phone.focus(); return; }
+      if (requirements && !requirements.value.trim()) { requirements.focus(); return; }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
+
       const status = document.getElementById('enterpriseStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Enterprise Enquiry Submitted!',
-          'Thank you for contacting WatsBuy Enterprise Solutions. Our enterprise architecture team has received your details and will connect with you to review custom integrations, throughput requirements, and commercial SLA terms.',
-          'ENQUIRY RECEIVED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Enterprise Consultation Request',
+        fields: {
+          enterpriseName: name ? name.value.trim() : '',
+          enterpriseCompany: company ? company.value.trim() : '',
+          enterpriseEmail: email ? email.value.trim() : '',
+          enterprisePhone: phone ? phone.value.trim() : '',
+          enterpriseCountry: country ? country.value.trim() : '',
+          enterpriseVolume: volume ? volume.value.trim() : '',
+          enterpriseRequirements: requirements ? requirements.value.trim() : '',
+          enterpriseDetails: details ? details.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Enterprise Enquiry Submitted!',
+              'Thank you for contacting WatsBuy Enterprise Solutions. Our enterprise architecture team has received your details and will connect with you to review custom integrations, throughput requirements, and commercial SLA terms.',
+              'ENQUIRY RECEIVED'
+            );
+          }
+        }
+      });
     }
   </script>
 

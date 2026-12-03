@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+*service-account*.json
+credentials*.json
+node_modules/
+

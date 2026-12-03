@@ -183,6 +183,7 @@ const resellerScripts = `
   <script>
     function handleResellerSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('resellerAppForm');
       const name = document.getElementById('partnerName');
       const agency = document.getElementById('agencyName');
       const email = document.getElementById('partnerEmail');
@@ -197,29 +198,38 @@ const resellerScripts = `
       if (phone && !phone.value.trim()) { phone.focus(); return; }
       if (country && !country.value.trim()) { country.focus(); return; }
       if (address && !address.value.trim()) { address.focus(); return; }
-
-      const formData = {
-        name: name ? name.value.trim() : '',
-        agency: agency ? agency.value.trim() : '',
-        email: email ? email.value.trim() : '',
-        phone: phone ? phone.value.trim() : '',
-        country: country ? country.value.trim() : '',
-        address: address ? address.value.trim() : '',
-        message: message ? message.value.trim() : ''
-      };
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
 
       const status = document.getElementById('resellerStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Partner Application Received!',
-          'Thank you for your interest in the WatsBuy Reseller Program. Our agency partnerships team has received your details and will contact you within 24 hours to discuss recurring revenue share and onboarding.',
-          'APPLICATION RECEIVED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Apply as a Partner',
+        fields: {
+          partnerName: name ? name.value.trim() : '',
+          agencyName: agency ? agency.value.trim() : '',
+          partnerEmail: email ? email.value.trim() : '',
+          partnerPhone: phone ? phone.value.trim() : '',
+          partnerCountry: country ? country.value.trim() : '',
+          partnerAddress: address ? address.value.trim() : '',
+          partnerMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Partner Application Received!',
+              'Thank you for your interest in the WatsBuy Reseller Program. Our agency partnerships team has received your details and will contact you within 24 hours to discuss recurring revenue share and onboarding.',
+              'APPLICATION RECEIVED'
+            );
+          }
+        }
+      });
     }
   </script>
 `;
@@ -626,10 +636,6 @@ const demoBody = `
             </div>
           </div>
 
-          <div class="demo-preview-notice">
-            <strong>Interactive Demonstration Notice:</strong> This booking form is ready for integration with your CRM or webhook endpoint. In this demonstration, demo requests are validated and confirmed locally.
-          </div>
-
           <form id="contactDemoForm" onsubmit="handleContactSubmit(event)">
             <div class="form-grid">
               <div class="field">
@@ -1022,12 +1028,24 @@ const demoScripts = `
 
     function handleContactSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('contactDemoForm');
+      const name = document.getElementById('contactName');
+      const email = document.getElementById('contactEmail');
+      const phone = document.getElementById('contactPhone');
+      const company = document.getElementById('contactCompany');
+      const volume = document.getElementById('orderVolume');
+      const interest = document.getElementById('contactInterest');
       const date = document.getElementById('demoDate');
       const mode = document.getElementById('demoMeetingMode');
       const time = document.getElementById('demoTime');
       const country = document.getElementById('contactCountry');
       const address = document.getElementById('contactAddress');
+      const message = document.getElementById('contactMessage');
 
+      if (name && !name.value.trim()) { name.focus(); return; }
+      if (email && !email.value.trim()) { email.focus(); return; }
+      if (phone && !phone.value.trim()) { phone.focus(); return; }
+      if (company && !company.value.trim()) { company.focus(); return; }
       if (date && !date.value.trim()) {
         date.focus();
         return;
@@ -1048,18 +1066,43 @@ const demoScripts = `
         address.focus();
         return;
       }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
+
       const status = document.getElementById('contactStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Demo Walkthrough Scheduled!',
-          'Thank you for booking a tailored walkthrough with WatsBuy. Our team has received your schedule preferences and will send a calendar invitation and meeting link to your email and WhatsApp shortly.',
-          'DEMO CONFIRMED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Schedule Your Platform Demo',
+        fields: {
+          contactName: name ? name.value.trim() : '',
+          contactEmail: email ? email.value.trim() : '',
+          contactPhone: phone ? phone.value.trim() : '',
+          contactCompany: company ? company.value.trim() : '',
+          orderVolume: volume ? volume.value.trim() : '',
+          contactInterest: interest ? interest.value.trim() : '',
+          demoDate: date ? date.value.trim() : '',
+          demoMeetingMode: mode ? mode.value.trim() : '',
+          demoTime: time ? time.value.trim() : '',
+          contactCountry: country ? country.value.trim() : '',
+          contactAddress: address ? address.value.trim() : '',
+          contactMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Demo Walkthrough Scheduled!',
+              'Thank you for booking a tailored walkthrough with WatsBuy. Our team has received your schedule preferences and will send a calendar invitation and meeting link to your email and WhatsApp shortly.',
+              'DEMO CONFIRMED'
+            );
+          }
+        }
+      });
     }
   </script>
 `;
@@ -1084,18 +1127,49 @@ const contactScripts = `
 
     function handleContactSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const name = document.getElementById('contactName');
+      const email = document.getElementById('contactEmail');
+      const phone = document.getElementById('contactPhone');
+      const company = document.getElementById('contactCompany');
+      const interest = document.getElementById('contactInterest');
+      const message = document.getElementById('contactMessage');
+
+      if (name && !name.value.trim()) { name.focus(); return; }
+      if (email && !email.value.trim()) { email.focus(); return; }
+      if (interest && !interest.value.trim()) { interest.focus(); return; }
+      if (message && !message.value.trim()) { message.focus(); return; }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
+
       const status = document.getElementById('contactStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Message Sent Successfully!',
-          'Thank you for contacting WatsBuy. Your message has been received by our client team, and we will follow up with you promptly.',
-          'MESSAGE SENT'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Send Us a Message',
+        fields: {
+          contactName: name ? name.value.trim() : '',
+          contactEmail: email ? email.value.trim() : '',
+          contactPhone: phone ? phone.value.trim() : '',
+          contactCompany: company ? company.value.trim() : '',
+          contactInterest: interest ? interest.value.trim() : '',
+          contactMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Message Sent Successfully!',
+              'Thank you for contacting WatsBuy. Your message has been received by our client team, and we will follow up with you promptly.',
+              'MESSAGE SENT'
+            );
+          }
+        }
+      });
     }
   </script>
 `;

@@ -373,6 +373,7 @@
     });
   </script>
 
+  <script src="assets/js/lead-forms.js"></script>
 
 
   <script>
@@ -394,18 +395,49 @@
 
     function handleContactSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const name = document.getElementById('contactName');
+      const email = document.getElementById('contactEmail');
+      const phone = document.getElementById('contactPhone');
+      const company = document.getElementById('contactCompany');
+      const interest = document.getElementById('contactInterest');
+      const message = document.getElementById('contactMessage');
+
+      if (name && !name.value.trim()) { name.focus(); return; }
+      if (email && !email.value.trim()) { email.focus(); return; }
+      if (interest && !interest.value.trim()) { interest.focus(); return; }
+      if (message && !message.value.trim()) { message.focus(); return; }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
+
       const status = document.getElementById('contactStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Message Sent Successfully!',
-          'Thank you for contacting WatsBuy. Your message has been received by our client team, and we will follow up with you promptly.',
-          'MESSAGE SENT'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Send Us a Message',
+        fields: {
+          contactName: name ? name.value.trim() : '',
+          contactEmail: email ? email.value.trim() : '',
+          contactPhone: phone ? phone.value.trim() : '',
+          contactCompany: company ? company.value.trim() : '',
+          contactInterest: interest ? interest.value.trim() : '',
+          contactMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Message Sent Successfully!',
+              'Thank you for contacting WatsBuy. Your message has been received by our client team, and we will follow up with you promptly.',
+              'MESSAGE SENT'
+            );
+          }
+        }
+      });
     }
   </script>
 

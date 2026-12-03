@@ -505,6 +505,7 @@ function renderTrialModalScripts() {
 
     function handleTrialSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('trialForm');
       const name = document.getElementById('trialName');
       const email = document.getElementById('trialEmail');
       const phone = document.getElementById('trialPhone');
@@ -513,6 +514,7 @@ function renderTrialModalScripts() {
       const interest = document.getElementById('trialInterest');
       const country = document.getElementById('trialCountry');
       const address = document.getElementById('trialAddress');
+      const message = document.getElementById('trialMessage');
 
       if (name && !name.value.trim()) { name.focus(); return; }
       if (email && !email.value.trim()) { email.focus(); return; }
@@ -522,26 +524,48 @@ function renderTrialModalScripts() {
       if (interest && !interest.value.trim()) { interest.focus(); return; }
       if (country && !country.value.trim()) { country.focus(); return; }
       if (address && !address.value.trim()) { address.focus(); return; }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
 
       const status = document.getElementById('trialStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      closeTrialModal();
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          '7-Day Free Trial Activated!',
-          'Thank you for signing up for the WatsBuy 7-Day Free Trial. Your business details have been received, and our onboarding team is setting up your WhatsApp storefront environment. You will receive your login credentials and setup guide shortly.',
-          'TRIAL ACTIVATED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Start Your 7-Day Free Trial',
+        fields: {
+          trialName: name ? name.value.trim() : '',
+          trialEmail: email ? email.value.trim() : '',
+          trialPhone: phone ? phone.value.trim() : '',
+          trialCompany: company ? company.value.trim() : '',
+          trialOrderVolume: volume ? volume.value.trim() : '',
+          trialInterest: interest ? interest.value.trim() : '',
+          trialCountry: country ? country.value.trim() : '',
+          trialAddress: address ? address.value.trim() : '',
+          trialMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          closeTrialModal();
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              '7-Day Free Trial Activated!',
+              'Thank you for signing up for the WatsBuy 7-Day Free Trial. Your business details have been received, and our onboarding team is setting up your WhatsApp storefront environment. You will receive your login credentials and setup guide shortly.',
+              'TRIAL ACTIVATED'
+            );
+          }
+        }
+      });
     }
   </script>`;
 }
 
 function wrapPage(title, description, activePage, bodyContent, extraHead = '', extraScripts = '') {
   const needsTrialModal = ['trial', 'pricing', 'solutions', 'home'].includes(activePage);
+  const needsLeadForms = ['trial', 'pricing', 'solutions', 'home', 'contact', 'enterprise', 'reseller', 'demo'].includes(activePage);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -562,6 +586,7 @@ ${needsTrialModal ? renderTrialModalMarkup() : ''}
 
 ${renderFooter()}
 
+${needsLeadForms ? '  <script src="assets/js/lead-forms.js"></script>' : ''}
 ${needsTrialModal ? renderTrialModalScripts() : ''}
 ${extraScripts}
 </body>

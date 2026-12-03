@@ -1,0 +1,15 @@
+{
+  "name": "watsbuy-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WatsBuy conversational commerce website with Google Sheets API v4 lead capture server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check-sheets": "node scripts/check-sheets.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

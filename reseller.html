@@ -396,11 +396,13 @@
     });
   </script>
 
+  <script src="assets/js/lead-forms.js"></script>
 
 
   <script>
     function handleResellerSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('resellerAppForm');
       const name = document.getElementById('partnerName');
       const agency = document.getElementById('agencyName');
       const email = document.getElementById('partnerEmail');
@@ -415,29 +417,38 @@
       if (phone && !phone.value.trim()) { phone.focus(); return; }
       if (country && !country.value.trim()) { country.focus(); return; }
       if (address && !address.value.trim()) { address.focus(); return; }
-
-      const formData = {
-        name: name ? name.value.trim() : '',
-        agency: agency ? agency.value.trim() : '',
-        email: email ? email.value.trim() : '',
-        phone: phone ? phone.value.trim() : '',
-        country: country ? country.value.trim() : '',
-        address: address ? address.value.trim() : '',
-        message: message ? message.value.trim() : ''
-      };
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
 
       const status = document.getElementById('resellerStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Partner Application Received!',
-          'Thank you for your interest in the WatsBuy Reseller Program. Our agency partnerships team has received your details and will contact you within 24 hours to discuss recurring revenue share and onboarding.',
-          'APPLICATION RECEIVED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Apply as a Partner',
+        fields: {
+          partnerName: name ? name.value.trim() : '',
+          agencyName: agency ? agency.value.trim() : '',
+          partnerEmail: email ? email.value.trim() : '',
+          partnerPhone: phone ? phone.value.trim() : '',
+          partnerCountry: country ? country.value.trim() : '',
+          partnerAddress: address ? address.value.trim() : '',
+          partnerMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Partner Application Received!',
+              'Thank you for your interest in the WatsBuy Reseller Program. Our agency partnerships team has received your details and will contact you within 24 hours to discuss recurring revenue share and onboarding.',
+              'APPLICATION RECEIVED'
+            );
+          }
+        }
+      });
     }
   </script>
 

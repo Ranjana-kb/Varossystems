@@ -122,7 +122,7 @@ const privacyContent = `
   <section class="legal-hero">
     <div class="container">
       <h1>Privacy Policy</h1>
-      <p>Operating Entity: Ziro Systems Private Limited • Alappat Buildings, No. VII/27-E, Muthuvara, Puzhakkal (P.O), Thrissur, Kerala – 680553, India</p>
+      <p>Operating Entity: Varos Systems FZCO • Block C 9W building, Fifth Floor-523, PO Box 293962, Dubai Airport Freezone, Dubai-UAE</p>
     </div>
   </section>
 
@@ -130,7 +130,7 @@ const privacyContent = `
     ${privacyBody}
   </main>
 `;
-fs.writeFileSync('privacy.html', wrapPage('Privacy Policy — WatsBuy', 'Official Privacy Policy for WatsBuy, operated by Ziro Systems Private Limited.', 'privacy', privacyContent), 'utf8');
+fs.writeFileSync('privacy.html', wrapPage('Privacy Policy — WatsBuy', 'Official Privacy Policy for WatsBuy, operated by Varos Systems FZCO.', 'privacy', privacyContent), 'utf8');
 console.log('Saved privacy.html');
 
 // 3. TERMS.HTML
@@ -138,7 +138,7 @@ const termsContent = `
   <section class="legal-hero">
     <div class="container">
       <h1>Terms of Service</h1>
-      <p>Operating Entity: Ziro Systems Private Limited • Alappat Buildings, No. VII/27-E, Muthuvara, Puzhakkal (P.O), Thrissur, Kerala – 680553, India</p>
+      <p>Operating Entity: Varos Systems FZCO • Block C 9W building, Fifth Floor-523, PO Box 293962, Dubai Airport Freezone, Dubai-UAE</p>
     </div>
   </section>
 
@@ -146,7 +146,7 @@ const termsContent = `
     ${termsBody}
   </main>
 `;
-fs.writeFileSync('terms.html', wrapPage('Terms of Service — WatsBuy', 'Official Terms of Service for WatsBuy, operated by Ziro Systems Private Limited.', 'terms', termsContent), 'utf8');
+fs.writeFileSync('terms.html', wrapPage('Terms of Service — WatsBuy', 'Official Terms of Service for WatsBuy, operated by Varos Systems FZCO.', 'terms', termsContent), 'utf8');
 console.log('Saved terms.html');
 
 // 4. REFUND.HTML
@@ -154,7 +154,7 @@ const refundContent = `
   <section class="legal-hero">
     <div class="container">
       <h1>Cancellation &amp; Refund Policy</h1>
-      <p>Operating Entity: Ziro Systems Private Limited • Alappat Buildings, No. VII/27-E, Muthuvara, Puzhakkal (P.O), Thrissur, Kerala – 680553, India</p>
+      <p>Operating Entity: Varos Systems FZCO • Block C 9W building, Fifth Floor-523, PO Box 293962, Dubai Airport Freezone, Dubai-UAE</p>
     </div>
   </section>
 
@@ -162,7 +162,7 @@ const refundContent = `
     ${refundBody}
   </main>
 `;
-fs.writeFileSync('refund.html', wrapPage('Cancellation & Refund Policy — WatsBuy', 'Official Cancellation & Refund Policy for WatsBuy, operated by Ziro Systems Private Limited.', 'refund', refundContent), 'utf8');
+fs.writeFileSync('refund.html', wrapPage('Cancellation & Refund Policy — WatsBuy', 'Official Cancellation & Refund Policy for WatsBuy, operated by Varos Systems FZCO.', 'refund', refundContent), 'utf8');
 console.log('Saved refund.html');
 
 // 5. SHIPPING.HTML
@@ -170,7 +170,7 @@ const shippingContent = `
   <section class="legal-hero">
     <div class="container">
       <h1>Shipping &amp; Delivery Policy</h1>
-      <p>Operating Entity: Ziro Systems Private Limited • Alappat Buildings, No. VII/27-E, Muthuvara, Puzhakkal (P.O), Thrissur, Kerala – 680553, India</p>
+      <p>Operating Entity: Varos Systems FZCO • Block C 9W building, Fifth Floor-523, PO Box 293962, Dubai Airport Freezone, Dubai-UAE</p>
     </div>
   </section>
 
@@ -178,6 +178,6 @@ const shippingContent = `
     ${shippingBody}
   </main>
 `;
-fs.writeFileSync('shipping.html', wrapPage('Shipping & Delivery Policy — WatsBuy', 'Official Shipping & Delivery Policy for WatsBuy, operated by Ziro Systems Private Limited.', 'shipping', shippingContent), 'utf8');
+fs.writeFileSync('shipping.html', wrapPage('Shipping & Delivery Policy — WatsBuy', 'Official Shipping & Delivery Policy for WatsBuy, operated by Varos Systems FZCO.', 'shipping', shippingContent), 'utf8');
 console.log('Saved shipping.html');
 

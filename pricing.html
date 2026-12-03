@@ -8,6 +8,210 @@
   <link rel="icon" type="image/png" href="assets/images/watsbuy-mark.png">
   <link rel="stylesheet" href="assets/css/style.css">
   
+  <style>
+    .plan-features li.plan-feature-expandable {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .plan-feature-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .plan-detail-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      padding: 0;
+      margin-top: -1px;
+      border-radius: 6px;
+      border: 1.5px solid #0F766E;
+      background: #F0FDFA;
+      color: #0F766E;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .plan-detail-toggle:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .plan-detail-toggle:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .popular .plan-detail-toggle {
+      border-color: #E5A93C;
+      background: rgba(229, 169, 60, 0.14);
+      color: #E5A93C;
+    }
+
+    .popular .plan-detail-toggle:hover {
+      background: #E5A93C;
+      color: #0F172A;
+    }
+
+    .popular .plan-detail-toggle:focus-visible {
+      outline: 2px solid #E5A93C;
+      outline-offset: 2px;
+    }
+
+    .plan-detail-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--navy);
+    }
+
+    .plan-detail-panel[hidden] {
+      display: none;
+    }
+
+    .popular .plan-detail-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #F1F5F9;
+    }
+
+    .plan-detail-heading {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F766E;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .popular .plan-detail-heading {
+      color: #E5A93C;
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .plan-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+    .plan-detail-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .popular .plan-detail-item {
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .plan-detail-label {
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .popular .plan-detail-label {
+      color: #CBD5E1;
+    }
+
+    .plan-detail-value {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .popular .plan-detail-value {
+      color: #FFFFFF;
+    }
+
+    .plan-detail-note {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    .popular .plan-detail-note {
+      color: #CBD5E1;
+    }
+
+    .plan-detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .plan-detail-table th,
+    .plan-detail-table td {
+      padding: 6px 4px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plan-detail-table th:last-child,
+    .plan-detail-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .plan-detail-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .popular .plan-detail-table th,
+    .popular .plan-detail-table td {
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+      color: #F1F5F9;
+    }
+
+    .other-addons-section {
+      margin-top: 36px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .other-addons-header {
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .other-addons-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+    }
+
+    .other-addons-table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+
 </head>
 <body>
   <!-- Top Announcement -->
@@ -91,9 +295,196 @@
           <div class="plan-subtitle">Get Started</div>
           
           <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Storage up to 5GB- 100 Products</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-basic-pricing" aria-expanded="false" aria-controls="panel-basic-pricing" aria-label="Show Pricing plans details for Basic plan">+</button>
+                <strong>Pricing plans</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-basic-pricing" role="region" aria-label="Pricing plans" hidden>
+                <div class="plan-detail-heading">Pricing plans</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Dual storefronts</span>
+                  <span class="plan-detail-value">Web + WhatsApp</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded online store</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Custom domain connection</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp e-commerce storefront</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Business API integration</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Central admin dashboard</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared product catalogue across both storefronts</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage products, variants and media</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">View carts and manage orders across both channels</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage return and exchange requests</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage storefront branding and settings</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Products</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Variants per product</span>
+                  <span class="plan-detail-value">Up to 5</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Orders</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Media storage</span>
+                  <span class="plan-detail-value">10 GB</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Additional staff accounts</span>
+                  <span class="plan-detail-value">0</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-basic-features" aria-expanded="false" aria-controls="panel-basic-features" aria-label="Show Features by plan details for Basic plan">+</button>
+                <strong>Features</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-basic-features" role="region" aria-label="Features by plan" hidden>
+                <div class="plan-detail-heading">Features by plan</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded web storefront and custom-domain connection</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp storefront and Business API onboarding</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared catalogue and order dashboard</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Bulk product upload, categories and featured products</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Flows checkout, payment gateway integration and COD</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Order tracking and automated WhatsApp order updates</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Customer account and complaint management</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Telegram order alerts and storefront SEO</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp broadcasts</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Abandoned-cart recovery</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Wishlist</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Analytics</span>
+                  <span class="plan-detail-value">Advanced sales, customer and campaign analytics, with CSV exports</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Staff roles and approvals</span>
+                  <span class="plan-detail-value">Standard admin access</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Support</span>
+                  <span class="plan-detail-value">Priority support</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">AI shopping, voice commerce and visual product discovery</span>
+                  <span class="plan-detail-value">Paid add-ons</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">ERP, CRM and custom integrations</span>
+                  <span class="plan-detail-value">Quoted separately</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-basic-storage" aria-expanded="false" aria-controls="panel-basic-storage" aria-label="Show Storage Add-ons details for Basic plan">+</button>
+                <strong>Storage Add-ons</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-basic-storage" role="region" aria-label="Storage add-ons" hidden>
+                <div class="plan-detail-heading">Storage add-ons</div>
+                <p class="plan-detail-note">Storage packs are recurring monthly add-ons and can be purchased on any standard plan.</p>
+                <table class="plan-detail-table">
+                  <thead>
+                    <tr>
+                      <th>Extra storage</th>
+                      <th>Add-on price/month</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>+5 GB</td>
+                      <td>US$1.99</td>
+                    </tr>
+                    <tr>
+                      <td>+10 GB</td>
+                      <td>US$3.99</td>
+                    </tr>
+                    <tr>
+                      <td>+25 GB</td>
+                      <td>US$6.99</td>
+                    </tr>
+                    <tr>
+                      <td>+50 GB</td>
+                      <td>US$10.99</td>
+                    </tr>
+                    <tr>
+                      <td>+100 GB</td>
+                      <td>US$13.99</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
           </ul>
 
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
@@ -114,9 +505,199 @@
           <div class="plan-subtitle">Most Popular</div>
           
           <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Storage up to 10 GB-200 Products</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-growth-pricing" aria-expanded="false" aria-controls="panel-growth-pricing" aria-label="Show Pricing plans details for Growth plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Pricing plans</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-growth-pricing" role="region" aria-label="Pricing plans" hidden>
+                <div class="plan-detail-heading">Pricing plans</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Dual storefronts</span>
+                  <span class="plan-detail-value">Web + WhatsApp</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded online store</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Custom domain connection</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp e-commerce storefront</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Business API integration</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Central admin dashboard</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared product catalogue across both storefronts</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage products, variants and media</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">View carts and manage orders across both channels</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage return and exchange requests</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage storefront branding and settings</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Products</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Variants per product</span>
+                  <span class="plan-detail-value">Up to 5</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Orders</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Media storage</span>
+                  <span class="plan-detail-value">25 GB</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Additional staff accounts</span>
+                  <span class="plan-detail-value">5</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-growth-features" aria-expanded="false" aria-controls="panel-growth-features" aria-label="Show Features by plan details for Growth plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Features</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-growth-features" role="region" aria-label="Features by plan" hidden>
+                <div class="plan-detail-heading">Features by plan</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded web storefront and custom-domain connection</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp storefront and Business API onboarding</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared catalogue and order dashboard</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Bulk product upload, categories and featured products</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Flows checkout, payment gateway integration and COD</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Order tracking and automated WhatsApp order updates</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Customer account and complaint management</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Telegram order alerts and storefront SEO</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp broadcasts</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Abandoned-cart recovery</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Wishlist</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Analytics</span>
+                  <span class="plan-detail-value">Advanced sales, customer and campaign analytics, with CSV exports</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Staff roles and approvals</span>
+                  <span class="plan-detail-value">Team access, subject to confirmed limits</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Support</span>
+                  <span class="plan-detail-value">Priority support</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">AI shopping, voice commerce and visual product discovery</span>
+                  <span class="plan-detail-value">Paid add-ons</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">ERP, CRM and custom integrations</span>
+                  <span class="plan-detail-value">Quoted separately</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-growth-storage" aria-expanded="false" aria-controls="panel-growth-storage" aria-label="Show Storage Add-ons details for Growth plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Storage Add-ons</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-growth-storage" role="region" aria-label="Storage add-ons" hidden>
+                <div class="plan-detail-heading">Storage add-ons</div>
+                <p class="plan-detail-note">Storage packs are recurring monthly add-ons and can be purchased on any standard plan.</p>
+                <table class="plan-detail-table">
+                  <thead>
+                    <tr>
+                      <th>Extra storage</th>
+                      <th>Add-on price/month</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>+5 GB</td>
+                      <td>US$1.99</td>
+                    </tr>
+                    <tr>
+                      <td>+10 GB</td>
+                      <td>US$3.99</td>
+                    </tr>
+                    <tr>
+                      <td>+25 GB</td>
+                      <td>US$6.99</td>
+                    </tr>
+                    <tr>
+                      <td>+50 GB</td>
+                      <td>US$10.99</td>
+                    </tr>
+                    <tr>
+                      <td>+100 GB</td>
+                      <td>US$13.99</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
           </ul>
 
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
@@ -136,9 +717,199 @@
           <div class="plan-subtitle">Full Power</div>
           
           <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Storage up to 20 GB-500 Products</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-premium-pricing" aria-expanded="false" aria-controls="panel-premium-pricing" aria-label="Show Pricing plans details for Premium plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Pricing plans</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-premium-pricing" role="region" aria-label="Pricing plans" hidden>
+                <div class="plan-detail-heading">Pricing plans</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Dual storefronts</span>
+                  <span class="plan-detail-value">Web + WhatsApp</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded online store</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Custom domain connection</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp e-commerce storefront</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Business API integration</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Central admin dashboard</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared product catalogue across both storefronts</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage products, variants and media</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">View carts and manage orders across both channels</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage return and exchange requests</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage storefront branding and settings</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Products</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Variants per product</span>
+                  <span class="plan-detail-value">Up to 5</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Orders</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Media storage</span>
+                  <span class="plan-detail-value">50 GB</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Additional staff accounts</span>
+                  <span class="plan-detail-value">15</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-premium-features" aria-expanded="false" aria-controls="panel-premium-features" aria-label="Show Features by plan details for Premium plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Features</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-premium-features" role="region" aria-label="Features by plan" hidden>
+                <div class="plan-detail-heading">Features by plan</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded web storefront and custom-domain connection</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp storefront and Business API onboarding</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared catalogue and order dashboard</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Bulk product upload, categories and featured products</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Flows checkout, payment gateway integration and COD</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Order tracking and automated WhatsApp order updates</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Customer account and complaint management</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Telegram order alerts and storefront SEO</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp broadcasts</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Abandoned-cart recovery</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Wishlist</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Analytics</span>
+                  <span class="plan-detail-value">Advanced sales, customer and campaign analytics, with CSV exports</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Staff roles and approvals</span>
+                  <span class="plan-detail-value">Staff permissions and approval workflows, subject to availability</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Support</span>
+                  <span class="plan-detail-value">Priority support</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">AI shopping, voice commerce and visual product discovery</span>
+                  <span class="plan-detail-value">Paid add-ons</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">ERP, CRM and custom integrations</span>
+                  <span class="plan-detail-value">Quoted separately</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-premium-storage" aria-expanded="false" aria-controls="panel-premium-storage" aria-label="Show Storage Add-ons details for Premium plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Storage Add-ons</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-premium-storage" role="region" aria-label="Storage add-ons" hidden>
+                <div class="plan-detail-heading">Storage add-ons</div>
+                <p class="plan-detail-note">Storage packs are recurring monthly add-ons and can be purchased on any standard plan.</p>
+                <table class="plan-detail-table">
+                  <thead>
+                    <tr>
+                      <th>Extra storage</th>
+                      <th>Add-on price/month</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>+5 GB</td>
+                      <td>US$1.99</td>
+                    </tr>
+                    <tr>
+                      <td>+10 GB</td>
+                      <td>US$3.99</td>
+                    </tr>
+                    <tr>
+                      <td>+25 GB</td>
+                      <td>US$6.99</td>
+                    </tr>
+                    <tr>
+                      <td>+50 GB</td>
+                      <td>US$10.99</td>
+                    </tr>
+                    <tr>
+                      <td>+100 GB</td>
+                      <td>US$13.99</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
           </ul>
 
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
@@ -156,14 +927,259 @@
           <div class="plan-subtitle">Tailored</div>
           
           <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Fully Workflow Customization</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-enterprise-pricing" aria-expanded="false" aria-controls="panel-enterprise-pricing" aria-label="Show Pricing plans details for Enterprise plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Fully Workflow Customization</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-enterprise-pricing" role="region" aria-label="Pricing plans" hidden>
+                <div class="plan-detail-heading">Pricing plans</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Monthly subscription</span>
+                  <span class="plan-detail-value">Custom quote</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Dual storefronts</span>
+                  <span class="plan-detail-value">Web + WhatsApp</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded online store</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Custom domain connection</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp e-commerce storefront</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Business API integration</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Central admin dashboard</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared product catalogue across both storefronts</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage products, variants and media</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">View carts and manage orders across both channels</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage return and exchange requests</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Manage storefront branding and settings</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Products</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Variants per product</span>
+                  <span class="plan-detail-value">As scoped</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Orders</span>
+                  <span class="plan-detail-value">Unlimited</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Media storage</span>
+                  <span class="plan-detail-value">Custom</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Additional staff accounts</span>
+                  <span class="plan-detail-value">Custom</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-enterprise-features" aria-expanded="false" aria-controls="panel-enterprise-features" aria-label="Show Features by plan details for Enterprise plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>WhatsApp Flows</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-enterprise-features" role="region" aria-label="Features by plan" hidden>
+                <div class="plan-detail-heading">Features by plan</div>
+                <div class="plan-detail-list">
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Branded web storefront and custom-domain connection</span>
+                  <span class="plan-detail-value">Included, with custom design available</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp storefront and Business API onboarding</span>
+                  <span class="plan-detail-value">Included, with rollout scoped to requirements</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Shared catalogue and order dashboard</span>
+                  <span class="plan-detail-value">Included, with integration options</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Bulk product upload, categories and featured products</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp Flows checkout, payment gateway integration and COD</span>
+                  <span class="plan-detail-value">Custom checkout workflows available</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Order tracking and automated WhatsApp order updates</span>
+                  <span class="plan-detail-value">Custom order workflows available</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Customer account and complaint management</span>
+                  <span class="plan-detail-value">Custom service workflows available</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Telegram order alerts and storefront SEO</span>
+                  <span class="plan-detail-value">Included</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">WhatsApp broadcasts</span>
+                  <span class="plan-detail-value">High-volume campaigns scoped to requirements</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Abandoned-cart recovery</span>
+                  <span class="plan-detail-value">Custom recovery and retention workflows</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Wishlist</span>
+                  <span class="plan-detail-value">Custom retention workflows</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Analytics</span>
+                  <span class="plan-detail-value">Custom dashboards and reporting</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Staff roles and approvals</span>
+                  <span class="plan-detail-value">Custom roles and approvals</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">Support</span>
+                  <span class="plan-detail-value">Dedicated support and contracted SLA</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">AI shopping, voice commerce and visual product discovery</span>
+                  <span class="plan-detail-value">Custom AI package</span>
+                </div>
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">ERP, CRM and custom integrations</span>
+                  <span class="plan-detail-value">Scoped and quoted with the project</span>
+                </div>
+                </div>
+              </div>
+            </li>
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="toggle-enterprise-storage" aria-expanded="false" aria-controls="panel-enterprise-storage" aria-label="Show Storage Add-ons details for Enterprise plan">+</button>
+                <span class="check" aria-hidden="true">✓</span>
+                <strong>Payments &amp; Orders</strong>
+              </div>
+              <div class="plan-detail-panel" id="panel-enterprise-storage" role="region" aria-label="Storage add-ons" hidden>
+                <div class="plan-detail-heading">Storage add-ons</div>
+                <p class="plan-detail-note">Storage packs are recurring monthly add-ons and can be purchased on any standard plan.</p>
+                <table class="plan-detail-table">
+                  <thead>
+                    <tr>
+                      <th>Extra storage</th>
+                      <th>Add-on price/month</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>+5 GB</td>
+                      <td>US$1.99</td>
+                    </tr>
+                    <tr>
+                      <td>+10 GB</td>
+                      <td>US$3.99</td>
+                    </tr>
+                    <tr>
+                      <td>+25 GB</td>
+                      <td>US$6.99</td>
+                    </tr>
+                    <tr>
+                      <td>+50 GB</td>
+                      <td>US$10.99</td>
+                    </tr>
+                    <tr>
+                      <td>+100 GB</td>
+                      <td>US$13.99</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
           </ul>
 
           <div style="margin-top:auto;">
             <a class="btn btn-outline btn-block" href="contact.html?interest=Enterprise%20Solutions">Contact Enterprise Sales →</a>
           </div>
+        </div>
+      </div>
+
+      <!-- Other add-ons and service charges -->
+      <div class="other-addons-section" id="other-addons">
+        <div class="other-addons-header">
+          <h2>Other add-ons and service charges</h2>
+        </div>
+        <div class="other-addons-table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Add-on or service</th>
+                <th>Pricing</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td><strong>AI shopping assistant</strong></td>
+                  <td>Custom quote based on features and usage</td>
+                </tr>
+                <tr>
+                  <td><strong>Voice commerce or visual product discovery</strong></td>
+                  <td>Custom quote based on integration and usage</td>
+                </tr>
+                <tr>
+                  <td><strong>Custom storefront design</strong></td>
+                  <td>One-time project quote</td>
+                </tr>
+                <tr>
+                  <td><strong>Catalogue migration, bulk cleanup or assisted product upload</strong></td>
+                  <td>One-time quote based on scope</td>
+                </tr>
+                <tr>
+                  <td><strong>Custom WhatsApp Flows or campaign setup</strong></td>
+                  <td>Quote based on workflow complexity</td>
+                </tr>
+                <tr>
+                  <td><strong>ERP, CRM, payment or shipping integrations beyond the standard setup</strong></td>
+                  <td>One-time integration quote, with ongoing fees where applicable</td>
+                </tr>
+                <tr>
+                  <td><strong>Meta WhatsApp messaging</strong></td>
+                  <td>Billed separately based on usage</td>
+                </tr>
+                <tr>
+                  <td><strong>Payment gateway processing and domain registration</strong></td>
+                  <td>Charged separately at the applicable provider rates</td>
+                </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -507,6 +1523,7 @@
     });
   </script>
 
+  <script src="assets/js/lead-forms.js"></script>
   <script>
     function openTrialModal(planInterest, e) {
       if (e && e.preventDefault) e.preventDefault();
@@ -573,6 +1590,7 @@
 
     function handleTrialSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('trialForm');
       const name = document.getElementById('trialName');
       const email = document.getElementById('trialEmail');
       const phone = document.getElementById('trialPhone');
@@ -581,6 +1599,7 @@
       const interest = document.getElementById('trialInterest');
       const country = document.getElementById('trialCountry');
       const address = document.getElementById('trialAddress');
+      const message = document.getElementById('trialMessage');
 
       if (name && !name.value.trim()) { name.focus(); return; }
       if (email && !email.value.trim()) { email.focus(); return; }
@@ -590,20 +1609,41 @@
       if (interest && !interest.value.trim()) { interest.focus(); return; }
       if (country && !country.value.trim()) { country.focus(); return; }
       if (address && !address.value.trim()) { address.focus(); return; }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
 
       const status = document.getElementById('trialStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      closeTrialModal();
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          '7-Day Free Trial Activated!',
-          'Thank you for signing up for the WatsBuy 7-Day Free Trial. Your business details have been received, and our onboarding team is setting up your WhatsApp storefront environment. You will receive your login credentials and setup guide shortly.',
-          'TRIAL ACTIVATED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Start Your 7-Day Free Trial',
+        fields: {
+          trialName: name ? name.value.trim() : '',
+          trialEmail: email ? email.value.trim() : '',
+          trialPhone: phone ? phone.value.trim() : '',
+          trialCompany: company ? company.value.trim() : '',
+          trialOrderVolume: volume ? volume.value.trim() : '',
+          trialInterest: interest ? interest.value.trim() : '',
+          trialCountry: country ? country.value.trim() : '',
+          trialAddress: address ? address.value.trim() : '',
+          trialMessage: message ? message.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          closeTrialModal();
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              '7-Day Free Trial Activated!',
+              'Thank you for signing up for the WatsBuy 7-Day Free Trial. Your business details have been received, and our onboarding team is setting up your WhatsApp storefront environment. You will receive your login credentials and setup guide shortly.',
+              'TRIAL ACTIVATED'
+            );
+          }
+        }
+      });
     }
   </script>
 
@@ -670,6 +1710,20 @@
       btnMonthly.addEventListener('click', setMonthly);
       btnYearly.addEventListener('click', setYearly);
     }
+
+    // Expandable plan detail panels (+ / −)
+    document.querySelectorAll('.plan-detail-toggle').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var panelId = button.getAttribute('aria-controls');
+        var panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        var isExpanded = button.getAttribute('aria-expanded') === 'true';
+        var nextExpanded = !isExpanded;
+        button.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+        button.textContent = nextExpanded ? '\u2212' : '+';
+        panel.hidden = !nextExpanded;
+      });
+    });
   </script>
 
 </body>

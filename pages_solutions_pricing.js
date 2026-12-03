@@ -337,7 +337,367 @@ console.log('Saved solutions.html');
 // ==========================================
 // 5. PRICING.HTML (Pricing)
 // ==========================================
-// Content from references/Global Pricing.jpeg
+// Content from references/Global Pricing.jpeg + references/Pricing plans_new Watsbuy.docx
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const pricingPlansRows = [
+  ['Monthly subscription', null, null, null, 'Custom quote'],
+  ['Dual storefronts', 'Web + WhatsApp', 'Web + WhatsApp', 'Web + WhatsApp', 'Web + WhatsApp'],
+  ['Branded online store', 'Included', 'Included', 'Included', 'Included'],
+  ['Custom domain connection', 'Included', 'Included', 'Included', 'Included'],
+  ['WhatsApp e-commerce storefront', 'Included', 'Included', 'Included', 'Included'],
+  ['WhatsApp Business API integration', 'Included', 'Included', 'Included', 'Included'],
+  ['Central admin dashboard', 'Included', 'Included', 'Included', 'Included'],
+  ['Shared product catalogue across both storefronts', 'Included', 'Included', 'Included', 'Included'],
+  ['Manage products, variants and media', 'Included', 'Included', 'Included', 'Included'],
+  ['View carts and manage orders across both channels', 'Included', 'Included', 'Included', 'Included'],
+  ['Manage return and exchange requests', 'Included', 'Included', 'Included', 'Included'],
+  ['Manage storefront branding and settings', 'Included', 'Included', 'Included', 'Included'],
+  ['Products', 'Unlimited', 'Unlimited', 'Unlimited', 'Unlimited'],
+  ['Variants per product', 'Up to 5', 'Up to 5', 'Up to 5', 'As scoped'],
+  ['Orders', 'Unlimited', 'Unlimited', 'Unlimited', 'Unlimited'],
+  ['Media storage', '10 GB', '25 GB', '50 GB', 'Custom'],
+  ['Additional staff accounts', '0', '5', '15', 'Custom']
+];
+
+const featuresByPlanRows = [
+  ['Branded web storefront and custom-domain connection', 'Included', 'Included', 'Included', 'Included, with custom design available'],
+  ['WhatsApp storefront and Business API onboarding', 'Included', 'Included', 'Included', 'Included, with rollout scoped to requirements'],
+  ['Shared catalogue and order dashboard', 'Included', 'Included', 'Included', 'Included, with integration options'],
+  ['Bulk product upload, categories and featured products', 'Included', 'Included', 'Included', 'Included'],
+  ['WhatsApp Flows checkout, payment gateway integration and COD', 'Included', 'Included', 'Included', 'Custom checkout workflows available'],
+  ['Order tracking and automated WhatsApp order updates', 'Included', 'Included', 'Included', 'Custom order workflows available'],
+  ['Customer account and complaint management', 'Included', 'Included', 'Included', 'Custom service workflows available'],
+  ['Telegram order alerts and storefront SEO', 'Included', 'Included', 'Included', 'Included'],
+  ['WhatsApp broadcasts', 'Included', 'Included', 'Included', 'High-volume campaigns scoped to requirements'],
+  ['Abandoned-cart recovery', 'Included', 'Included', 'Included', 'Custom recovery and retention workflows'],
+  ['Wishlist', 'Included', 'Included', 'Included', 'Custom retention workflows'],
+  ['Analytics', 'Advanced sales, customer and campaign analytics, with CSV exports', 'Advanced sales, customer and campaign analytics, with CSV exports', 'Advanced sales, customer and campaign analytics, with CSV exports', 'Custom dashboards and reporting'],
+  ['Staff roles and approvals', 'Standard admin access', 'Team access, subject to confirmed limits', 'Staff permissions and approval workflows, subject to availability', 'Custom roles and approvals'],
+  ['Support', 'Priority support', 'Priority support', 'Priority support', 'Dedicated support and contracted SLA'],
+  ['AI shopping, voice commerce and visual product discovery', 'Paid add-ons', 'Paid add-ons', 'Paid add-ons', 'Custom AI package'],
+  ['ERP, CRM and custom integrations', 'Quoted separately', 'Quoted separately', 'Quoted separately', 'Scoped and quoted with the project']
+];
+
+const storageAddonsRows = [
+  ['+5 GB', 'US$1.99'],
+  ['+10 GB', 'US$3.99'],
+  ['+25 GB', 'US$6.99'],
+  ['+50 GB', 'US$10.99'],
+  ['+100 GB', 'US$13.99']
+];
+
+const otherAddonsRows = [
+  ['AI shopping assistant', 'Custom quote based on features and usage'],
+  ['Voice commerce or visual product discovery', 'Custom quote based on integration and usage'],
+  ['Custom storefront design', 'One-time project quote'],
+  ['Catalogue migration, bulk cleanup or assisted product upload', 'One-time quote based on scope'],
+  ['Custom WhatsApp Flows or campaign setup', 'Quote based on workflow complexity'],
+  ['ERP, CRM, payment or shipping integrations beyond the standard setup', 'One-time integration quote, with ongoing fees where applicable'],
+  ['Meta WhatsApp messaging', 'Billed separately based on usage'],
+  ['Payment gateway processing and domain registration', 'Charged separately at the applicable provider rates']
+];
+
+function renderPlanKeyValuePanel(panelId, heading, rows, colIndex) {
+  const itemsHtml = rows
+    .filter(row => row[colIndex] !== null && row[colIndex] !== undefined)
+    .map(row => `
+                <div class="plan-detail-item">
+                  <span class="plan-detail-label">${escapeHtml(row[0])}</span>
+                  <span class="plan-detail-value">${escapeHtml(row[colIndex])}</span>
+                </div>`).join('');
+  return `
+              <div class="plan-detail-panel" id="${panelId}" role="region" aria-label="${escapeHtml(heading)}" hidden>
+                <div class="plan-detail-heading">${escapeHtml(heading)}</div>
+                <div class="plan-detail-list">${itemsHtml}
+                </div>
+              </div>`;
+}
+
+function renderStorageAddonsPanel(panelId) {
+  const rowsHtml = storageAddonsRows.map(row => `
+                    <tr>
+                      <td>${escapeHtml(row[0])}</td>
+                      <td>${escapeHtml(row[1])}</td>
+                    </tr>`).join('');
+  return `
+              <div class="plan-detail-panel" id="${panelId}" role="region" aria-label="Storage add-ons" hidden>
+                <div class="plan-detail-heading">Storage add-ons</div>
+                <p class="plan-detail-note">Storage packs are recurring monthly add-ons and can be purchased on any standard plan.</p>
+                <table class="plan-detail-table">
+                  <thead>
+                    <tr>
+                      <th>Extra storage</th>
+                      <th>Add-on price/month</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}
+                  </tbody>
+                </table>
+              </div>`;
+}
+
+function renderPlanFeatureItem(planKey, planName, sectionKey, sectionTitle, bulletText, panelHtml, showCheck = true) {
+  const btnId = `toggle-${planKey}-${sectionKey}`;
+  const panelId = `panel-${planKey}-${sectionKey}`;
+  const checkHtml = showCheck ? '\n                <span class="check" aria-hidden="true">✓</span>' : '';
+  return `
+            <li class="plan-feature-expandable">
+              <div class="plan-feature-row">
+                <button type="button" class="plan-detail-toggle" id="${btnId}" aria-expanded="false" aria-controls="${panelId}" aria-label="Show ${escapeHtml(sectionTitle)} details for ${escapeHtml(planName)} plan">+</button>${checkHtml}
+                <strong>${bulletText}</strong>
+              </div>${panelHtml}
+            </li>`;
+}
+
+function renderPlanFeaturesBlock(planKey, planName, colIndex, rowLabels, showCheck = true) {
+  return `
+          <ul class="plan-features">${renderPlanFeatureItem(
+    planKey,
+    planName,
+    'pricing',
+    'Pricing plans',
+    rowLabels[0],
+    renderPlanKeyValuePanel(`panel-${planKey}-pricing`, 'Pricing plans', pricingPlansRows, colIndex),
+    showCheck
+  )}${renderPlanFeatureItem(
+    planKey,
+    planName,
+    'features',
+    'Features by plan',
+    rowLabels[1],
+    renderPlanKeyValuePanel(`panel-${planKey}-features`, 'Features by plan', featuresByPlanRows, colIndex),
+    showCheck
+  )}${renderPlanFeatureItem(
+    planKey,
+    planName,
+    'storage',
+    'Storage Add-ons',
+    rowLabels[2],
+    renderStorageAddonsPanel(`panel-${planKey}-storage`),
+    showCheck
+  )}
+          </ul>`;
+}
+
+const otherAddonsTableRowsHtml = otherAddonsRows.map(row => `
+                <tr>
+                  <td><strong>${escapeHtml(row[0])}</strong></td>
+                  <td>${escapeHtml(row[1])}</td>
+                </tr>`).join('');
+
+const pricingHeadStyles = `
+  <style>
+    .plan-features li.plan-feature-expandable {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .plan-feature-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .plan-detail-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      padding: 0;
+      margin-top: -1px;
+      border-radius: 6px;
+      border: 1.5px solid #0F766E;
+      background: #F0FDFA;
+      color: #0F766E;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .plan-detail-toggle:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .plan-detail-toggle:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .popular .plan-detail-toggle {
+      border-color: #E5A93C;
+      background: rgba(229, 169, 60, 0.14);
+      color: #E5A93C;
+    }
+
+    .popular .plan-detail-toggle:hover {
+      background: #E5A93C;
+      color: #0F172A;
+    }
+
+    .popular .plan-detail-toggle:focus-visible {
+      outline: 2px solid #E5A93C;
+      outline-offset: 2px;
+    }
+
+    .plan-detail-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--navy);
+    }
+
+    .plan-detail-panel[hidden] {
+      display: none;
+    }
+
+    .popular .plan-detail-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #F1F5F9;
+    }
+
+    .plan-detail-heading {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F766E;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .popular .plan-detail-heading {
+      color: #E5A93C;
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .plan-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+    .plan-detail-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .popular .plan-detail-item {
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .plan-detail-label {
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .popular .plan-detail-label {
+      color: #CBD5E1;
+    }
+
+    .plan-detail-value {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .popular .plan-detail-value {
+      color: #FFFFFF;
+    }
+
+    .plan-detail-note {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    .popular .plan-detail-note {
+      color: #CBD5E1;
+    }
+
+    .plan-detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .plan-detail-table th,
+    .plan-detail-table td {
+      padding: 6px 4px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plan-detail-table th:last-child,
+    .plan-detail-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .plan-detail-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .popular .plan-detail-table th,
+    .popular .plan-detail-table td {
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+      color: #F1F5F9;
+    }
+
+    .other-addons-section {
+      margin-top: 36px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .other-addons-header {
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .other-addons-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+    }
+
+    .other-addons-table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+`;
+
 const pricingBody = `
   <!-- Hero Section -->
   <section class="page-hero">
@@ -373,12 +733,7 @@ const pricingBody = `
             <span class="price-annual-note" id="noteBasic" style="display:none;">$1,010 / year (save $178)</span>
           </div>
           <div class="plan-subtitle">Get Started</div>
-          
-          <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Storage up to 5GB- 100 Products</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
-          </ul>
+          ${renderPlanFeaturesBlock('basic', 'Basic', 1, ['Pricing plans', 'Features', 'Storage Add-ons'], false)}
 
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
             <a class="btn btn-primary btn-block" href="getting-started.html">Get Started →</a>
@@ -396,12 +751,7 @@ const pricingBody = `
             <span class="price-annual-note" id="noteGrowth" style="display:none;">$1,826 / year (save $322)</span>
           </div>
           <div class="plan-subtitle">Most Popular</div>
-          
-          <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Storage up to 10 GB-200 Products</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
-          </ul>
+          ${renderPlanFeaturesBlock('growth', 'Growth', 2, ['Pricing plans', 'Features', 'Storage Add-ons'], true)}
 
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
             <a class="btn btn-primary btn-block" href="getting-started.html">Get Started</a>
@@ -418,12 +768,7 @@ const pricingBody = `
             <span class="price-annual-note" id="notePremium" style="display:none;">$2,540 / year (save $448)</span>
           </div>
           <div class="plan-subtitle">Full Power</div>
-          
-          <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Storage up to 20 GB-500 Products</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
-          </ul>
+          ${renderPlanFeaturesBlock('premium', 'Premium', 3, ['Pricing plans', 'Features', 'Storage Add-ons'], true)}
 
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
             <a class="btn btn-outline btn-block" href="getting-started.html">Get Started</a>
@@ -438,16 +783,30 @@ const pricingBody = `
             <span class="price-val">Custom</span>
           </div>
           <div class="plan-subtitle">Tailored</div>
-          
-          <ul class="plan-features">
-            <li><span class="check">✓</span> <strong>Fully Workflow Customization</strong></li>
-            <li><span class="check">✓</span> <strong>WhatsApp Flows</strong></li>
-            <li><span class="check">✓</span> <strong>Payments &amp; Orders</strong></li>
-          </ul>
+          ${renderPlanFeaturesBlock('enterprise', 'Enterprise', 4, ['Fully Workflow Customization', 'WhatsApp Flows', 'Payments &amp; Orders'], true)}
 
           <div style="margin-top:auto;">
             <a class="btn btn-outline btn-block" href="contact.html?interest=Enterprise%20Solutions">Contact Enterprise Sales →</a>
           </div>
+        </div>
+      </div>
+
+      <!-- Other add-ons and service charges -->
+      <div class="other-addons-section" id="other-addons">
+        <div class="other-addons-header">
+          <h2>Other add-ons and service charges</h2>
+        </div>
+        <div class="other-addons-table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Add-on or service</th>
+                <th>Pricing</th>
+              </tr>
+            </thead>
+            <tbody>${otherAddonsTableRowsHtml}
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -562,10 +921,24 @@ const pricingScripts = `
       btnMonthly.addEventListener('click', setMonthly);
       btnYearly.addEventListener('click', setYearly);
     }
+
+    // Expandable plan detail panels (+ / −)
+    document.querySelectorAll('.plan-detail-toggle').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var panelId = button.getAttribute('aria-controls');
+        var panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        var isExpanded = button.getAttribute('aria-expanded') === 'true';
+        var nextExpanded = !isExpanded;
+        button.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+        button.textContent = nextExpanded ? '\\u2212' : '+';
+        panel.hidden = !nextExpanded;
+      });
+    });
   </script>
 `;
 
-fs.writeFileSync('pricing.html', wrapPage('Transparent SaaS Pricing Plans — WatsBuy', 'Explore WatsBuy subscription plans: Basic $99/mo, Growth $179/mo, Premium $249/mo, and Enterprise Custom. Save 15% on annual billing.', 'pricing', pricingBody, '', pricingScripts), 'utf8');
+fs.writeFileSync('pricing.html', wrapPage('Transparent SaaS Pricing Plans — WatsBuy', 'Explore WatsBuy subscription plans: Basic $99/mo, Growth $179/mo, Premium $249/mo, and Enterprise Custom. Save 15% on annual billing.', 'pricing', pricingBody, pricingHeadStyles, pricingScripts), 'utf8');
 console.log('Saved pricing.html');
 
 
@@ -853,18 +1226,54 @@ const enterpriseScripts = `
   <script>
     function handleEnterpriseSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('enterpriseLeadForm');
+      const name = document.getElementById('enterpriseName');
+      const company = document.getElementById('enterpriseCompany');
+      const email = document.getElementById('enterpriseEmail');
+      const phone = document.getElementById('enterprisePhone');
+      const country = document.getElementById('enterpriseCountry');
+      const volume = document.getElementById('enterpriseVolume');
+      const requirements = document.getElementById('enterpriseRequirements');
+      const details = document.getElementById('enterpriseDetails');
+
+      if (name && !name.value.trim()) { name.focus(); return; }
+      if (company && !company.value.trim()) { company.focus(); return; }
+      if (email && !email.value.trim()) { email.focus(); return; }
+      if (phone && !phone.value.trim()) { phone.focus(); return; }
+      if (requirements && !requirements.value.trim()) { requirements.focus(); return; }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
+
       const status = document.getElementById('enterpriseStatus');
-      if (status) {
-        status.style.display = 'block';
-        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (typeof showConfirmationModal === 'function') {
-        showConfirmationModal(
-          'Enterprise Enquiry Submitted!',
-          'Thank you for contacting WatsBuy Enterprise Solutions. Our enterprise architecture team has received your details and will connect with you to review custom integrations, throughput requirements, and commercial SLA terms.',
-          'ENQUIRY RECEIVED'
-        );
-      }
+      if (typeof window.submitWatsBuyLead !== 'function') return;
+
+      window.submitWatsBuyLead({
+        form: form,
+        statusEl: status,
+        formName: 'Enterprise Consultation Request',
+        fields: {
+          enterpriseName: name ? name.value.trim() : '',
+          enterpriseCompany: company ? company.value.trim() : '',
+          enterpriseEmail: email ? email.value.trim() : '',
+          enterprisePhone: phone ? phone.value.trim() : '',
+          enterpriseCountry: country ? country.value.trim() : '',
+          enterpriseVolume: volume ? volume.value.trim() : '',
+          enterpriseRequirements: requirements ? requirements.value.trim() : '',
+          enterpriseDetails: details ? details.value.trim() : ''
+        },
+        onSuccess: function () {
+          if (status) {
+            status.style.display = 'block';
+            status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          if (typeof showConfirmationModal === 'function') {
+            showConfirmationModal(
+              'Enterprise Enquiry Submitted!',
+              'Thank you for contacting WatsBuy Enterprise Solutions. Our enterprise architecture team has received your details and will connect with you to review custom integrations, throughput requirements, and commercial SLA terms.',
+              'ENQUIRY RECEIVED'
+            );
+          }
+        }
+      });
     }
   </script>
 `;
