@@ -33,100 +33,20 @@ const indexBody = `
         </div>
       </div>
 
-      <div style="position:relative;">
-        <div class="workspace-demo-container">
-          <!-- Subtle Animated Floating Commerce Cards -->
-          <div class="floating-commerce-card floating-product-card" aria-hidden="true">
-            <div class="f-card-icon">🛍️</div>
-            <div class="f-card-body">
-              <span class="f-card-title">Live Storefront</span>
-              <span class="f-card-meta">In-Chat Catalogue</span>
-            </div>
-            <span class="f-card-badge">Added to Cart ✓</span>
-          </div>
-
-          <div class="floating-commerce-card floating-order-indicator" aria-hidden="true">
-            <span class="pulse-indicator-dot"></span>
-            <div class="f-card-body">
-              <span class="f-card-title">WhatsApp Order Confirmed</span>
-              <span class="f-card-meta">2-Tap Flows Checkout</span>
-            </div>
-            <span class="f-card-tag">Live ⚡</span>
-          </div>
-
-          <!-- Simulated Cursor Contained Within Illustration -->
-          <div class="simulated-cursor-track" aria-hidden="true">
-            <div class="simulated-cursor">
-              <svg class="cursor-pointer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 3.5L11.5 21L14.8 14.2L21.5 11L4.5 3.5Z" fill="#0A1C44" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"/>
-              </svg>
-              <span class="cursor-ripple"></span>
-              <span class="cursor-label">Merchant Demo</span>
-            </div>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px;">
-            <div style="font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:8px;">
-              <span>🛍️</span> <span>WatsBuy Live Merchant Workspace</span>
-            </div>
-            <span style="font-size:10px;color:var(--green);background:var(--mint);padding:3px 8px;border-radius:20px;font-weight:750;">● DEMO PREVIEW</span>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;">
-            <div style="background:var(--grey-bg);border:1px solid var(--line);border-radius:12px;padding:10px;">
-              <small style="display:block;font-size:9.5px;color:var(--slate);font-weight:600;text-transform:uppercase;">Demo Orders</small>
-              <strong style="display:block;font-size:19px;letter-spacing:-0.8px;margin:3px 0 1px;">248</strong>
-              <span style="font-size:9.5px;color:var(--green);font-weight:700;">Sample data</span>
-            </div>
-            <div style="background:var(--grey-bg);border:1px solid var(--line);border-radius:12px;padding:10px;">
-              <small style="display:block;font-size:9.5px;color:var(--slate);font-weight:600;text-transform:uppercase;">Illustrative Sales</small>
-              <strong style="display:block;font-size:19px;letter-spacing:-0.8px;margin:3px 0 1px;">₹3.7L</strong>
-              <span style="font-size:9.5px;color:var(--green);font-weight:700;">Modelled</span>
-            </div>
-            <div style="background:var(--grey-bg);border:1px solid var(--line);border-radius:12px;padding:10px;">
-              <small style="display:block;font-size:9.5px;color:var(--slate);font-weight:600;text-transform:uppercase;">Avg. Order</small>
-              <strong style="display:block;font-size:19px;letter-spacing:-0.8px;margin:3px 0 1px;">₹1.5k</strong>
-              <span style="font-size:9.5px;color:var(--green);font-weight:700;">Average</span>
-            </div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 0.95fr;gap:12px;">
-            <div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;">
-              <div style="font-size:11px;font-weight:800;display:flex;justify-content:space-between;">
-                <span>In-Chat Conversions</span> <span style="color:#81908c;font-weight:normal">Hourly demo</span>
-              </div>
-              <div style="height:80px;display:flex;align-items:flex-end;gap:5px;padding-top:10px;">
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:35%;border-radius:3px;"></div>
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:50%;border-radius:3px;"></div>
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:42%;border-radius:3px;"></div>
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:70%;border-radius:3px;"></div>
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:58%;border-radius:3px;"></div>
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:85%;border-radius:3px;"></div>
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:75%;border-radius:3px;"></div>
-                <div style="flex:1;background:linear-gradient(180deg,#16B04B,#CFE8D9);height:96%;border-radius:3px;"></div>
-              </div>
-            </div>
-
-            <div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;">
-              <div style="font-size:11px;font-weight:800;margin-bottom:8px;">Recent Live Events</div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:6px;color:#536271;">
-                <div style="width:22px;height:22px;border-radius:6px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:10px;flex-shrink:0;">✓</div>
-                <div><strong>Order confirmed</strong><div style="font-size:9.5px;color:#8090a0">WhatsApp Flow cart · just now</div></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:6px;color:#536271;">
-                <div style="width:22px;height:22px;border-radius:6px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:10px;flex-shrink:0;">✦</div>
-                <div><strong>Customer viewed catalogue</strong><div style="font-size:9.5px;color:#8090a0">Variant inquiry · 2m ago</div></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#536271;">
-                <div style="width:22px;height:22px;border-radius:6px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:10px;flex-shrink:0;">↻</div>
-                <div><strong>Cart recovery nudged</strong><div style="font-size:9.5px;color:#8090a0">Automated flow · 5m ago</div></div>
-              </div>
-            </div>
-          </div>
-          <div style="margin-top:10px;font-size:10px;color:var(--slate);text-align:right;">
-            ILLUSTRATIVE PREVIEW · WORKSPACE DEMONSTRATION
-          </div>
-        </div>
+      <div style="width:100%;display:flex;align-items:center;justify-content:center;">
+        <video
+          src="assets/videos/video.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          aria-label="WatsBuy WhatsApp digital storefront walkthrough video"
+          style="width:100%;height:auto;max-width:100%;max-height:540px;object-fit:contain;display:block;border:0;outline:none;box-shadow:none;background:transparent;"
+        >
+          Your browser does not support the video tag.
+        </video>
       </div>
 
     </div>
@@ -340,7 +260,7 @@ const whyBody = `
 
       <div style="display:flex;justify-content:center;align-items:center;">
         <div style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);max-width:560px;width:100%;">
-          <img src="assets/images/why-watsbuy-visual.png" alt="WatsBuy WhatsApp conversational storefront interface with interactive catalogue, 2-tap flows checkout, and live order tracking" style="width:100%;height:auto;border-radius:12px;display:block;">
+          <img src="assets/images/whatsapp-business-store-showcase.png" alt="WatsBuy WhatsApp conversational storefront interface with interactive catalogue, 2-tap flows checkout, and live order tracking" style="width:100%;height:auto;object-fit:contain;border-radius:12px;display:block;">
         </div>
       </div>
 
