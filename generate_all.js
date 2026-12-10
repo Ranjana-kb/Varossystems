@@ -1209,6 +1209,17 @@ section[id], div[id], article[id], main[id] {
   color: #94A3B8;
 }
 
+.price-tax-note {
+  font-size: 11.5px;
+  color: var(--slate);
+  font-weight: 600;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.popular .price-tax-note {
+  color: #CBD5E1;
+}
+
 .price-annual-note {
   display: block;
   font-size: 11.5px;

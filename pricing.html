@@ -309,7 +309,8 @@
           <div class="price-box">
             <span class="price-val" id="priceBasic">$49</span>
             <span class="price-period" id="periodBasic">/month</span>
-            <span class="price-annual-note" id="noteBasic" style="display:none;">$529.20/year (save $58.80)</span>
+            <span class="price-tax-note">(+taxes)</span>
+            <span class="price-annual-note" id="noteBasic" style="display:none;">$529.20/year (+taxes) (save $58.80)</span>
           </div>
           <div class="plan-subtitle">Get Started</div>
           
@@ -519,7 +520,8 @@
           <div class="price-box">
             <span class="price-val" id="priceGrowth">$99</span>
             <span class="price-period" id="periodGrowth">/month</span>
-            <span class="price-annual-note" id="noteGrowth" style="display:none;">$1,069.20/year (save $118.80)</span>
+            <span class="price-tax-note">(+taxes)</span>
+            <span class="price-annual-note" id="noteGrowth" style="display:none;">$1,069.20/year (+taxes) (save $118.80)</span>
           </div>
           <div class="plan-subtitle">Most Popular</div>
           
@@ -731,7 +733,8 @@
           <div class="price-box">
             <span class="price-val" id="pricePremium">$149</span>
             <span class="price-period" id="periodPremium">/month</span>
-            <span class="price-annual-note" id="notePremium" style="display:none;">$1,609.20/year (save $178.80)</span>
+            <span class="price-tax-note">(+taxes)</span>
+            <span class="price-annual-note" id="notePremium" style="display:none;">$1,609.20/year (+taxes) (save $178.80)</span>
           </div>
           <div class="plan-subtitle">Full Power</div>
           
@@ -1998,7 +2001,7 @@
             if (plan.priceEl) plan.priceEl.textContent = formatCurrency(effectiveMonthly, displayCode);
             if (plan.periodEl) plan.periodEl.textContent = '/mo billed annually';
             if (plan.noteEl) {
-              plan.noteEl.textContent = formatCurrency(annualTotal, displayCode) + '/year (save ' + formatCurrency(annualSavings, displayCode) + ')';
+              plan.noteEl.textContent = formatCurrency(annualTotal, displayCode) + '/year (+taxes) (save ' + formatCurrency(annualSavings, displayCode) + ')';
               plan.noteEl.style.display = 'block';
             }
           }

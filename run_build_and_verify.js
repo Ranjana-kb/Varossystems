@@ -301,8 +301,12 @@ const pricingHtml = fs.readFileSync('pricing.html', 'utf8');
 if (!pricingHtml.includes('$49') || !pricingHtml.includes('$99') || !pricingHtml.includes('$149')) {
   errors.push('pricing.html missing expected monthly plan prices (Basic $49, Growth $99, Premium $149)');
 }
-if (!pricingHtml.includes('$529.20/year') || !pricingHtml.includes('$1,069.20/year') || !pricingHtml.includes('$1,609.20/year') || !pricingHtml.includes('Save 10%')) {
-  errors.push('pricing.html missing annual 10% discount calculation or badge');
+if (!pricingHtml.includes('$529.20/year (+taxes)') || !pricingHtml.includes('$1,069.20/year (+taxes)') || !pricingHtml.includes('$1,609.20/year (+taxes)') || !pricingHtml.includes('Save 10%')) {
+  errors.push('pricing.html missing annual 10% discount calculation, (+taxes) label, or badge');
+}
+const taxLabelMatches = (pricingHtml.match(/class="price-tax-note"/g) || []).length;
+if (taxLabelMatches !== 3) {
+  errors.push(`pricing.html must have exactly 3 (+taxes) price-tax-note labels (Basic, Growth, Premium only), found ${taxLabelMatches}`);
 }
 if (!pricingHtml.includes('id="currencyToggleBtn"') || !pricingHtml.includes('id="currencySearchInput"')) {
   errors.push('pricing.html missing searchable currency selector');
