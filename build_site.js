@@ -6,10 +6,10 @@ function extractPolicy(filePath) {
   const content = fs.readFileSync(filePath, 'utf8');
   const m = content.match(/<div class="policy-wrapper"[\s\S]*?<\/div>\s*<\/main>/i);
   if (m) {
-    return m[0].replace(/<\/main>/i, '');
+    return m[0].replace(/<\/main>/i, '').trim();
   }
   const m2 = content.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
-  if (m2) return m2[1];
+  if (m2) return m2[1].trim();
   return '';
 }
 

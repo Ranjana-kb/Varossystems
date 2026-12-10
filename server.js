@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const leadsHandler = require('./api/leads');
+const exchangeRatesHandler = require('./api/exchange-rates');
 
 const ROOT_DIR = __dirname;
 const ENV_PATH = path.join(ROOT_DIR, '.env');
@@ -100,6 +101,11 @@ const server = http.createServer(async (req, res) => {
 
   if (reqUrl.pathname === '/api/leads' || reqUrl.pathname === '/api/leads/health') {
     await leadsHandler(req, res);
+    return;
+  }
+
+  if (reqUrl.pathname === '/api/exchange-rates') {
+    await exchangeRatesHandler(req, res);
     return;
   }
 

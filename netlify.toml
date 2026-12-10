@@ -23,3 +23,9 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/api/exchange-rates"
+  to = "/.netlify/functions/exchange-rates"
+  status = 200
+  force = true
+

@@ -289,19 +289,23 @@ fakeResellerValues.forEach(val => {
 });
 
 // 10. Check pricing.html:
-// - 4 editable plan cards from Global Pricing.jpeg (Basic $99, Growth $179, Premium $249, Enterprise Custom)
-// - Annual discount calculations (Basic $1,010, Growth $1,826, Premium $2,540, Save 15%)
+// - 4 editable plan cards (Basic $49, Growth $99, Premium $149, Enterprise Custom)
+// - Annual 10% discount calculations (Basic $529.20/year, Growth $1,069.20/year, Premium $1,609.20/year, Save 10%)
+// - Searchable currency selector beside Monthly/Yearly control + checkout currency disclosure
 // - Basic card has two buttons in exact order: "Get Started →" then "7-Day Free Trial"
 // - Growth is the ONLY "Most Popular" plan (badge-popular and popular class; Premium must NOT have popular class or badge)
 // - Remove "Book a Demo" from Growth and Premium plan buttons
 // - Official Meta platform pricing link present
 // - No screenshot background/image
 const pricingHtml = fs.readFileSync('pricing.html', 'utf8');
-if (!pricingHtml.includes('$99') || !pricingHtml.includes('$179') || !pricingHtml.includes('$249')) {
-  errors.push('pricing.html missing expected monthly plan prices (Basic $99, Growth $179, Premium $249)');
+if (!pricingHtml.includes('$49') || !pricingHtml.includes('$99') || !pricingHtml.includes('$149')) {
+  errors.push('pricing.html missing expected monthly plan prices (Basic $49, Growth $99, Premium $149)');
 }
-if (!pricingHtml.includes('$1,010') || !pricingHtml.includes('$1,826') || !pricingHtml.includes('$2,540') || !pricingHtml.includes('Save 15%')) {
-  errors.push('pricing.html missing annual 15% discount calculation or badge');
+if (!pricingHtml.includes('$529.20/year') || !pricingHtml.includes('$1,069.20/year') || !pricingHtml.includes('$1,609.20/year') || !pricingHtml.includes('Save 10%')) {
+  errors.push('pricing.html missing annual 10% discount calculation or badge');
+}
+if (!pricingHtml.includes('id="currencyToggleBtn"') || !pricingHtml.includes('id="currencySearchInput"') || !pricingHtml.includes('id="pricingCheckoutDisclosure"')) {
+  errors.push('pricing.html missing searchable currency selector or checkout billing currency disclosure');
 }
 const getStartedIdx = pricingHtml.indexOf('Get Started →');
 const freeTrialIdx = pricingHtml.indexOf('7-Day Free Trial');
@@ -349,10 +353,30 @@ if (!whyHtml.includes('THE CONVERSATION-FIRST ADVANTAGE') ||
   errors.push('why-watsbuy.html missing required snag list hero text or legal disclaimer');
 }
 
-// 12. Check statutory placeholders in legal files
+// 12. Check statutory placeholders and legal entity/address requirements in legal files
 const privacyHtml = fs.readFileSync('privacy.html', 'utf8');
 if (!privacyHtml.includes('[INSERT NAME OR ROLE')) {
   errors.push('privacy.html missing statutory placeholder [INSERT NAME OR ROLE...');
+}
+['privacy.html', 'terms.html', 'refund.html', 'shipping.html'].forEach(legalFile => {
+  const legalHtml = fs.readFileSync(legalFile, 'utf8');
+  if (!legalHtml.includes('Operating Entity: Varos Systems FZCO &amp; Ziro Systems Private Limited</p>')) {
+    errors.push(`${legalFile} hero missing clean Operating Entity line without address`);
+  }
+  if (!legalHtml.includes('Alappat Buildings, No. VII/27-E, Muthuvara, Puzhakkal (P.O), Thrissur, Kerala – 680553, India')) {
+    errors.push(`${legalFile} missing India address`);
+  }
+  if (!legalHtml.includes('Block C 9W building, Fifth Floor-523, PO Box 293962, Dubai Airport Freezone, Dubai-UAE') &&
+      !legalHtml.includes('Block C 9W building<br>')) {
+    errors.push(`${legalFile} missing Dubai address`);
+  }
+});
+const privacySec18 = privacyHtml.slice(privacyHtml.indexOf('18.</span> Contact Us'));
+if (privacySec18.includes('Dubai Airport Freezone') || privacySec18.includes('PO Box 293962') || privacySec18.includes('Alappat Buildings')) {
+  errors.push('privacy.html section 18 Contact Us must not contain postal address');
+}
+if (!privacySec18.includes('https://watsbuy.com') || !privacySec18.includes('sales@watsbuy.com')) {
+  errors.push('privacy.html section 18 Contact Us missing website or email');
 }
 
 // 13. Scope Cleanup Verification:
@@ -578,7 +602,7 @@ if (errors.length > 0) {
   console.log('✔ ZERO external Emergent links anywhere across the site.');
   console.log('✔ All "Book a Demo" buttons point locally to demo.html.');
   console.log('✔ "Why WatsBuy?" menu item links directly to why-watsbuy.html.');
-  console.log('✔ Pricing page has Global Pricing ($99, $179, $249, Custom) with Growth as the single MOST POPULAR plan, removed "Book a Demo" from Growth and Premium plan buttons, and preserved Basic dual buttons in order.');
+  console.log('✔ Pricing page has updated Pricing ($49, $99, $149, Custom), 10% annual savings, searchable currency selector, and USD billing disclosure.');
   console.log('✔ Index page Market Shift section updated with 50M reference (3B+, 2B+, 1.5B, 175M+, customer support banner).');
   console.log('✔ Reseller page has "Apply as a Partner" and removed "Book a Partner Demo".');
   console.log('✔ Demo & Contact page implements 2-column layout with zero founder personal details, no operating office address card, and no interactive mockup section.');
