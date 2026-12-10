@@ -291,7 +291,7 @@ fakeResellerValues.forEach(val => {
 // 10. Check pricing.html:
 // - 4 editable plan cards (Basic $49, Growth $99, Premium $149, Enterprise Custom)
 // - Annual 10% discount calculations (Basic $529.20/year, Growth $1,069.20/year, Premium $1,609.20/year, Save 10%)
-// - Searchable currency selector beside Monthly/Yearly control + checkout currency disclosure
+// - Searchable currency selector beside Monthly/Yearly control
 // - Basic card has two buttons in exact order: "Get Started →" then "7-Day Free Trial"
 // - Growth is the ONLY "Most Popular" plan (badge-popular and popular class; Premium must NOT have popular class or badge)
 // - Remove "Book a Demo" from Growth and Premium plan buttons
@@ -304,8 +304,14 @@ if (!pricingHtml.includes('$49') || !pricingHtml.includes('$99') || !pricingHtml
 if (!pricingHtml.includes('$529.20/year') || !pricingHtml.includes('$1,069.20/year') || !pricingHtml.includes('$1,609.20/year') || !pricingHtml.includes('Save 10%')) {
   errors.push('pricing.html missing annual 10% discount calculation or badge');
 }
-if (!pricingHtml.includes('id="currencyToggleBtn"') || !pricingHtml.includes('id="currencySearchInput"') || !pricingHtml.includes('id="pricingCheckoutDisclosure"')) {
-  errors.push('pricing.html missing searchable currency selector or checkout billing currency disclosure');
+if (!pricingHtml.includes('id="currencyToggleBtn"') || !pricingHtml.includes('id="currencySearchInput"')) {
+  errors.push('pricing.html missing searchable currency selector');
+}
+if (pricingHtml.includes('pricingCheckoutDisclosure') || pricingHtml.includes('Checkout &amp; Billing Currency')) {
+  errors.push('pricing.html must not contain removed Checkout & Billing Currency notice');
+}
+if (!pricingHtml.includes('All prices are originally denominated in US Dollars (USD). Prices displayed in other currencies are converted based on the prevailing exchange rate at the time of conversion. As exchange rates fluctuate, the final amount in your local currency may vary accordingly. The USD pricing remains our standard reference price.')) {
+  errors.push('pricing.html missing exact currency conversion notice text');
 }
 const getStartedIdx = pricingHtml.indexOf('Get Started →');
 const freeTrialIdx = pricingHtml.indexOf('7-Day Free Trial');
@@ -602,7 +608,7 @@ if (errors.length > 0) {
   console.log('✔ ZERO external Emergent links anywhere across the site.');
   console.log('✔ All "Book a Demo" buttons point locally to demo.html.');
   console.log('✔ "Why WatsBuy?" menu item links directly to why-watsbuy.html.');
-  console.log('✔ Pricing page has updated Pricing ($49, $99, $149, Custom), 10% annual savings, searchable currency selector, and USD billing disclosure.');
+  console.log('✔ Pricing page has updated Pricing ($49, $99, $149, Custom), 10% annual savings, prominent searchable currency selector, and updated USD reference notice.');
   console.log('✔ Index page Market Shift section updated with 50M reference (3B+, 2B+, 1.5B, 175M+, customer support banner).');
   console.log('✔ Reseller page has "Apply as a Partner" and removed "Book a Partner Demo".');
   console.log('✔ Demo & Contact page implements 2-column layout with zero founder personal details, no operating office address card, and no interactive mockup section.');

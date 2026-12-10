@@ -863,12 +863,21 @@ section[id], div[id], article[id], main[id] {
 .comp-table tr:last-child td { border-bottom: 0; }
 
 /* Pricing Elements: Annual 10% discount tabs & searchable currency selector */
+.page-hero.pricing-hero {
+  padding: 40px 0 14px;
+}
+
+.section.pricing-cards-section {
+  padding-top: 22px;
+}
+
 .pricing-toggle-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-bottom: 28px;
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .pricing-controls-row {
@@ -896,28 +905,31 @@ section[id], div[id], article[id], main[id] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #FFFFFF;
-  border: 1px solid #DBE3E8;
+  background: linear-gradient(135deg, #079D4F 0%, #068844 100%);
+  border: 1px solid #068844;
   border-radius: 999px;
   padding: 8px 16px;
   min-height: 41px;
   font-size: 13px;
   font-weight: 750;
-  color: var(--navy);
+  color: #FFFFFF;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(7, 157, 79, 0.25);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .currency-toggle-btn:hover,
 .currency-toggle-btn[aria-expanded="true"] {
-  border-color: var(--green);
-  box-shadow: 0 4px 12px rgba(7, 157, 79, 0.12);
+  background: linear-gradient(135deg, #074E32 0%, #053A25 100%);
+  border-color: #053A25;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(7, 78, 50, 0.32);
 }
 
 .currency-toggle-btn:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--navy);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(7, 157, 79, 0.28);
 }
 
 .currency-toggle-symbol {
@@ -928,15 +940,15 @@ section[id], div[id], article[id], main[id] {
   height: 22px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #E6F8EE;
-  color: var(--green);
+  background: #FFFFFF;
+  color: #068844;
   font-size: 12px;
   font-weight: 800;
 }
 
 .currency-toggle-chevron {
   font-size: 11px;
-  color: #556776;
+  color: rgba(255, 255, 255, 0.92);
   transition: transform 0.15s ease;
 }
 
@@ -1059,33 +1071,24 @@ section[id], div[id], article[id], main[id] {
 }
 
 .currency-notice {
+  width: 100%;
+  max-width: 100%;
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--slate);
-  max-width: 720px;
-  margin: 4px auto 0;
-  padding: 7px 14px;
-  border-radius: 10px;
+  margin: 4px 0 0;
+  padding: 10px 18px;
+  border-radius: 12px;
   background: #F8FAFC;
   border: 1px solid var(--line);
+  text-align: center;
+  overflow-wrap: break-word;
 }
 
 .currency-notice.warning {
   background: #FFFBEB;
   border-color: #FDE68A;
   color: #92400E;
-}
-
-.pricing-checkout-disclosure {
-  margin: 18px auto 0;
-  padding: 11px 16px;
-  border-radius: 12px;
-  background: #F8FAFC;
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--slate);
-  text-align: center;
 }
 
 @media (max-width: 600px) {

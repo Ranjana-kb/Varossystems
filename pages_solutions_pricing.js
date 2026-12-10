@@ -700,8 +700,8 @@ const pricingHeadStyles = `
 
 const pricingBody = `
   <!-- Hero Section -->
-  <section class="page-hero">
-    <div class="container text-left" style="max-width:900px;margin:0 auto;text-align:center;">
+  <section class="page-hero pricing-hero">
+    <div class="container" style="margin:0 auto;text-align:center;">
       <div class="eyebrow"><span class="dot"></span> PRICING</div>
       <h1 style="font-size:clamp(32px,4vw,50px);line-height:1.1;letter-spacing:-2px;margin:16px 0 14px;font-weight:850;color:var(--navy);">
         WatsBuy subscription plans
@@ -733,14 +733,14 @@ const pricingBody = `
           </div>
         </div>
         <div class="currency-notice" id="currencyNotice" aria-live="polite">
-          All standard subscription plans are billed in USD.
+          All prices are originally denominated in US Dollars (USD). Prices displayed in other currencies are converted based on the prevailing exchange rate at the time of conversion. As exchange rates fluctuate, the final amount in your local currency may vary accordingly. The USD pricing remains our standard reference price.
         </div>
       </div>
     </div>
   </section>
 
   <!-- 4 Plan Cards -->
-  <section class="section" style="padding-top:10px;">
+  <section class="section pricing-cards-section">
     <div class="container">
       <div class="pricing-grid">
         <!-- Basic Plan ($49) -->
@@ -808,10 +808,6 @@ const pricingBody = `
             <a class="btn btn-outline btn-block" href="contact.html?interest=Enterprise%20Solutions">Contact Enterprise Sales →</a>
           </div>
         </div>
-      </div>
-
-      <div class="pricing-checkout-disclosure" id="pricingCheckoutDisclosure">
-        <strong>Checkout &amp; Billing Currency:</strong> All standard subscriptions are billed in <strong>USD</strong> ($49 / $99 / $149 per month, or $529.20 / $1,069.20 / $1,609.20 per year). Any converted local currency display is an estimate based on live exchange rates for reference only; final charges depend on your payment provider.
       </div>
 
       <!-- Other add-ons and service charges -->
@@ -1221,16 +1217,17 @@ const pricingScripts = `
 
         if (currencyNotice) {
           const selectedMeta = getCurrencyMeta(selectedCurrency);
+          const standardNoticeText = 'All prices are originally denominated in US Dollars (USD). Prices displayed in other currencies are converted based on the prevailing exchange rate at the time of conversion. As exchange rates fluctuate, the final amount in your local currency may vary accordingly. The USD pricing remains our standard reference price.';
           currencyNotice.classList.remove('warning');
           if (selectedCurrency === 'USD') {
-            currencyNotice.textContent = 'All standard subscription plans are billed in USD.';
+            currencyNotice.textContent = standardNoticeText;
           } else if (active.fallbackReason === 'loading') {
             currencyNotice.textContent = 'Loading live exchange rate for ' + selectedMeta.name + ' (' + selectedMeta.code + ')… Displaying USD prices in the meantime.';
           } else if (active.fallbackReason === 'unavailable') {
             currencyNotice.classList.add('warning');
-            currencyNotice.textContent = 'Live exchange rate for ' + selectedMeta.name + ' (' + selectedMeta.code + ') is currently unavailable, so prices are displayed in USD. Checkout and billing are processed in USD.';
+            currencyNotice.textContent = 'Live exchange rate for ' + selectedMeta.name + ' (' + selectedMeta.code + ') is currently unavailable, so prices are displayed in USD. ' + standardNoticeText;
           } else {
-            currencyNotice.textContent = 'Estimated prices in ' + selectedMeta.name + ' (' + selectedMeta.code + ') at live rate (1 USD = ' + formatExchangeRate(rate) + ' ' + selectedMeta.code + '). Checkout and billing are processed in USD; final charges depend on your payment provider.';
+            currencyNotice.textContent = standardNoticeText;
           }
         }
       }
