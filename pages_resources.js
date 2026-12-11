@@ -291,7 +291,7 @@ const faqBody = `
   <!-- FAQ Accordion List -->
   <section class="section" id="faqs">
     <div class="container" style="max-width:860px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:12.5px;color:var(--slate);">
+      <div class="faq-list-meta">
         <span id="faqCountDisplay">Showing all ${faqs.length} questions</span>
         <span>Click question to expand answer</span>
       </div>
@@ -521,7 +521,7 @@ const gettingStartedBody = `
   </section>
 `;
 
-fs.writeFileSync('getting-started.html', wrapPage('Get Started Guide — WatsBuy Onboarding', 'Step-by-step 5-stage guide to launching your WhatsApp storefront with WatsBuy: Meta API verification, Flows approval, catalog setup, payments, and launch.', 'getting-started', gettingStartedBody), 'utf8');
+fs.writeFileSync('getting-started.html', wrapPage('Get Started Guide & Onboarding — WatsBuy', 'Step-by-step 5-stage guide to launching your WhatsApp storefront with WatsBuy: Meta API verification, Flows approval, catalog setup, payments, and launch.', 'getting-started', gettingStartedBody), 'utf8');
 console.log('Saved getting-started.html');
 
 
@@ -624,7 +624,7 @@ const demoBody = `
 
         <!-- Right Column: Demo Booking Form (No Fake Sample Values) -->
         <div class="form-card" id="demoBookingForm" style="box-shadow:var(--shadow-md);position:relative;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">
+          <div class="demo-form-header">
             <div>
               <h3 style="font-size:22px;color:var(--navy);font-weight:800;margin:0 0 6px;">Schedule Your Platform Demo</h3>
               <p style="font-size:13px;color:var(--slate);margin:0;">Submit your details to request a personalized WatsBuy demonstration. Our team will contact you to schedule a convenient session and walk you through the platform’s features and capabilities.</p>
@@ -1278,7 +1278,7 @@ const trialBody = `
       </div>
 
       <!-- Dedicated Trial Step Card -->
-      <div class="form-card" style="max-width:760px;margin:48px auto 20px;text-align:center;box-shadow:var(--shadow);border-radius:20px;padding:36px 32px;">
+      <div class="form-card trial-cta-card">
         <div class="eyebrow" style="margin-bottom:10px;"><span class="dot"></span> READY TO GET STARTED?</div>
         <h2 style="font-size:clamp(24px, 3vw, 32px);line-height:1.2;letter-spacing:-1px;color:var(--navy);font-weight:850;margin:0 0 12px;">
           Begin your 7-day free trial in under 2 minutes.

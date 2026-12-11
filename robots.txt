@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /references/watsbuy%20logo%20exact.png
+Allow: /references/watsbuy logo exact.png
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /references/
+Disallow: /render_hero.html
+Disallow: /render_why_watsbuy.html
+Disallow: /signin.html
+
+Sitemap: https://varossystems.com/sitemap.xml

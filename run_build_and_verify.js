@@ -20,6 +20,38 @@ require('./pages_resources');
 // 5. Generate Legal Pages
 require('./pages_legal');
 
+// 6. Generate XML Sitemap for canonical public pages
+const { SITE_ORIGIN, PAGE_SEO_MAP } = require('./build_site');
+const SITEMAP_PRIORITIES = {
+  home: { priority: '1.0', changefreq: 'weekly' },
+  'why-watsbuy': { priority: '0.9', changefreq: 'monthly' },
+  solutions: { priority: '0.9', changefreq: 'monthly' },
+  pricing: { priority: '0.9', changefreq: 'weekly' },
+  enterprise: { priority: '0.8', changefreq: 'monthly' },
+  reseller: { priority: '0.8', changefreq: 'monthly' },
+  faq: { priority: '0.8', changefreq: 'monthly' },
+  'getting-started': { priority: '0.8', changefreq: 'monthly' },
+  demo: { priority: '0.8', changefreq: 'monthly' },
+  trial: { priority: '0.8', changefreq: 'monthly' },
+  about: { priority: '0.7', changefreq: 'monthly' },
+  contact: { priority: '0.7', changefreq: 'monthly' },
+  privacy: { priority: '0.4', changefreq: 'yearly' },
+  terms: { priority: '0.4', changefreq: 'yearly' },
+  refund: { priority: '0.4', changefreq: 'yearly' },
+  shipping: { priority: '0.4', changefreq: 'yearly' }
+};
+const todayIsoDate = new Date().toISOString().slice(0, 10);
+const sitemapEntries = Object.entries(PAGE_SEO_MAP)
+  .filter(([, meta]) => meta.indexable)
+  .map(([key, meta]) => {
+    const cfg = SITEMAP_PRIORITIES[key] || { priority: '0.5', changefreq: 'monthly' };
+    return `  <url>\n    <loc>${SITE_ORIGIN}${meta.path}</loc>\n    <lastmod>${todayIsoDate}</lastmod>\n    <changefreq>${cfg.changefreq}</changefreq>\n    <priority>${cfg.priority}</priority>\n  </url>`;
+  })
+  .join('\n');
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`;
+fs.writeFileSync('sitemap.xml', sitemapXml, 'utf8');
+console.log('Saved sitemap.xml');
+
 console.log('\n--- Running Verification Suite ---\n');
 
 const htmlFiles = [
@@ -597,6 +629,93 @@ htmlFiles.forEach(sourceFile => {
     }
   }
 });
+
+// 15. Technical SEO checks (unique titles/descriptions, canonicals, OG/Twitter, JSON-LD, robots.txt, sitemap.xml)
+const seenTitles = new Map();
+const seenDescs = new Map();
+htmlFiles.forEach(file => {
+  const html = fs.readFileSync(file, 'utf8');
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i);
+  const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  const robotsMatch = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i);
+  const h1Matches = html.match(/<h1\b/gi) || [];
+
+  if (!titleMatch || !titleMatch[1].trim()) {
+    errors.push(`${file} missing <title>`);
+  } else {
+    const t = titleMatch[1].trim();
+    if (t.includes('— WatsBuy — WatsBuy')) {
+      errors.push(`${file} has duplicate "— WatsBuy" suffix in <title>`);
+    }
+    if (seenTitles.has(t)) {
+      errors.push(`${file} duplicates <title> of ${seenTitles.get(t)}`);
+    }
+    seenTitles.set(t, file);
+  }
+
+  if (!descMatch || !descMatch[1].trim()) {
+    errors.push(`${file} missing meta description`);
+  } else {
+    const d = descMatch[1].trim();
+    if (seenDescs.has(d)) {
+      errors.push(`${file} duplicates meta description of ${seenDescs.get(d)}`);
+    }
+    seenDescs.set(d, file);
+  }
+
+  if (h1Matches.length !== 1) {
+    errors.push(`${file} must have exactly 1 <h1> heading, found ${h1Matches.length}`);
+  }
+
+  const expectedPath = file === 'index.html' ? '/' : `/${file}`;
+  const expectedCanonical = `https://varossystems.com${expectedPath}`;
+  if (!canonicalMatch || canonicalMatch[1] !== expectedCanonical) {
+    errors.push(`${file} canonical mismatch: expected "${expectedCanonical}", found "${canonicalMatch ? canonicalMatch[1] : 'none'}"`);
+  }
+
+  if (!html.includes('property="og:title"') || !html.includes('name="twitter:card"')) {
+    errors.push(`${file} missing Open Graph or Twitter social sharing metadata`);
+  }
+
+  if (file === 'signin.html') {
+    if (!robotsMatch || !robotsMatch[1].includes('noindex')) {
+      errors.push('signin.html must have noindex robots directive');
+    }
+  } else {
+    if (!robotsMatch || robotsMatch[1] !== 'index, follow') {
+      errors.push(`${file} must have robots="index, follow", found "${robotsMatch ? robotsMatch[1] : 'none'}"`);
+    }
+    const ldMatch = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    if (!ldMatch) {
+      errors.push(`${file} missing JSON-LD structured data`);
+    } else {
+      try {
+        JSON.parse(ldMatch[1]);
+      } catch (e) {
+        errors.push(`${file} invalid JSON-LD structured data: ${e.message}`);
+      }
+    }
+  }
+});
+
+if (!fs.existsSync('robots.txt')) {
+  errors.push('Missing robots.txt');
+} else {
+  const robotsTxt = fs.readFileSync('robots.txt', 'utf8');
+  if (!robotsTxt.includes('Sitemap: https://varossystems.com/sitemap.xml') || !robotsTxt.includes('Disallow: /references/')) {
+    errors.push('robots.txt missing sitemap URL or /references/ disallow rule');
+  }
+}
+
+if (!fs.existsSync('sitemap.xml')) {
+  errors.push('Missing sitemap.xml');
+} else {
+  const sm = fs.readFileSync('sitemap.xml', 'utf8');
+  if (!sm.includes('https://varossystems.com/</loc>') || sm.includes('signin.html') || sm.includes('render_hero.html') || sm.includes('references/')) {
+    errors.push('sitemap.xml failed canonical public URL inclusion/exclusion checks');
+  }
+}
 
 console.log('Verification Results:');
 console.log(`- HTML Pages Checked: ${htmlFiles.length}`);

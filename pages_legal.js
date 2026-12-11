@@ -14,7 +14,7 @@ const aboutContent = `
     </div>
   </section>
 
-  <main class="container" style="padding:48px 0;">
+  <main class="container about-main">
     <div class="policy-wrapper">
       <div class="policy-header">
         <h2>About Us</h2>
@@ -58,7 +58,7 @@ const aboutContent = `
         </ul>
 
         <h3 class="policy-heading"><span class="num">4.</span> Our Vision &amp; Mission</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;">
+        <div class="legal-two-col" style="margin-bottom:24px;">
           <div style="background:var(--grey-bg);border:1px solid var(--line);border-radius:12px;padding:18px;">
             <strong style="color:var(--navy);font-size:14px;display:block;margin-bottom:6px;">Our Vision</strong>
             <p style="font-size:13px;color:var(--slate);line-height:1.6;margin:0;">
@@ -90,7 +90,7 @@ const aboutContent = `
         </div>
 
         <h3 class="policy-heading"><span class="num">7.</span> Corporate Governance &amp; Operating Entities</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;">
+        <div class="legal-two-col" style="margin-top:14px;">
           <div style="background:var(--grey-bg);border:1px solid var(--line);border-radius:12px;padding:16px;">
             <strong style="color:var(--navy);font-size:13.5px;display:block;margin-bottom:6px;">Operating Entity (India)</strong>
             <p style="font-size:12px;color:var(--slate);margin:0;line-height:1.55;">

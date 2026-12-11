@@ -563,18 +563,209 @@ function renderTrialModalScripts() {
   </script>`;
 }
 
+const SITE_ORIGIN = 'https://varossystems.com';
+const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/images/whatsapp-business-store-showcase.png`;
+
+const PAGE_SEO_MAP = {
+  home: { path: '/', label: 'Home', indexable: true },
+  'why-watsbuy': { path: '/why-watsbuy.html', label: 'Why WatsBuy?', indexable: true },
+  solutions: { path: '/solutions.html', label: 'Solutions', indexable: true },
+  pricing: { path: '/pricing.html', label: 'Pricing', indexable: true },
+  enterprise: { path: '/enterprise.html', label: 'Enterprise', indexable: true },
+  reseller: { path: '/reseller.html', label: 'Become a Reseller', indexable: true },
+  faq: { path: '/faq.html', label: 'Help Centre & FAQs', indexable: true },
+  'getting-started': { path: '/getting-started.html', label: 'Get Started', indexable: true },
+  demo: { path: '/demo.html', label: 'Book a Demo', indexable: true },
+  trial: { path: '/trial.html', label: '7-Day Free Trial', indexable: true },
+  contact: { path: '/contact.html', label: 'Contact Us', indexable: true },
+  about: { path: '/about.html', label: 'About Us', indexable: true },
+  privacy: { path: '/privacy.html', label: 'Privacy Policy', indexable: true },
+  terms: { path: '/terms.html', label: 'Terms of Service', indexable: true },
+  refund: { path: '/refund.html', label: 'Refund Policy', indexable: true },
+  shipping: { path: '/shipping.html', label: 'Shipping Policy', indexable: true },
+  signin: { path: '/signin.html', label: 'Sign In', indexable: false }
+};
+
+function escapeAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function normalizePageTitle(rawTitle) {
+  const clean = String(rawTitle || '').trim();
+  if (/^WatsBuy\b/i.test(clean) || /—\s*WatsBuy\s*$/i.test(clean) || /\|\s*WatsBuy\s*$/i.test(clean)) {
+    return clean;
+  }
+  return `${clean} — WatsBuy`;
+}
+
+function buildStructuredData(activePage, fullTitle, description, canonicalUrl) {
+  const pageMeta = PAGE_SEO_MAP[activePage];
+  if (!pageMeta || !pageMeta.indexable) return '';
+
+  const graph = [];
+
+  if (activePage === 'home') {
+    graph.push(
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_ORIGIN}/#organization`,
+        name: 'WatsBuy',
+        legalName: 'Varos Systems FZCO & Ziro Systems Private Limited',
+        url: `${SITE_ORIGIN}/`,
+        logo: `${SITE_ORIGIN}/assets/images/watsbuy-mark.png`,
+        email: 'sales@watsbuy.com',
+        telephone: '+971 50 292 7230',
+        sameAs: [
+          'https://www.linkedin.com/company/watsbuy',
+          'https://www.facebook.com/profile.php?id=61592760365721',
+          'https://www.instagram.com/wats_buy/',
+          'https://youtube.com/@WatsBuy'
+        ],
+        address: [
+          {
+            '@type': 'PostalAddress',
+            streetAddress: 'Block C 9W building, Fifth Floor-523, PO Box 293962, Dubai Airport Freezone',
+            addressLocality: 'Dubai',
+            addressCountry: 'AE'
+          },
+          {
+            '@type': 'PostalAddress',
+            streetAddress: 'Alappat Buildings, No. VII/27-E, Muthuvara, Puzhakkal (P.O)',
+            addressLocality: 'Thrissur',
+            addressRegion: 'Kerala',
+            postalCode: '680553',
+            addressCountry: 'IN'
+          }
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website`,
+        name: 'WatsBuy',
+        url: `${SITE_ORIGIN}/`,
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'WatsBuy',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web, WhatsApp',
+        description,
+        url: `${SITE_ORIGIN}/`,
+        provider: { '@id': `${SITE_ORIGIN}/#organization` }
+      }
+    );
+  } else {
+    graph.push({
+      '@type': 'WebPage',
+      name: fullTitle,
+      description,
+      url: canonicalUrl
+    });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${SITE_ORIGIN}/`
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: pageMeta.label,
+          item: canonicalUrl
+        }
+      ]
+    });
+
+    if (activePage === 'pricing') {
+      graph.push({
+        '@type': 'SoftwareApplication',
+        name: 'WatsBuy',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web, WhatsApp',
+        url: canonicalUrl,
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Basic Plan',
+            price: '49',
+            priceCurrency: 'USD',
+            url: canonicalUrl
+          },
+          {
+            '@type': 'Offer',
+            name: 'Growth Plan',
+            price: '99',
+            priceCurrency: 'USD',
+            url: canonicalUrl
+          },
+          {
+            '@type': 'Offer',
+            name: 'Premium Plan',
+            price: '149',
+            priceCurrency: 'USD',
+            url: canonicalUrl
+          }
+        ]
+      });
+    } else if (activePage === 'faq' && Array.isArray(faqs) && faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(item => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer
+          }
+        }))
+      });
+    }
+  }
+
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\/script/gi, '<\\/script');
+  return `  <script type="application/ld+json">${json}</script>`;
+}
+
 function wrapPage(title, description, activePage, bodyContent, extraHead = '', extraScripts = '') {
   const needsTrialModal = ['trial', 'pricing', 'solutions', 'home'].includes(activePage);
   const needsLeadForms = ['trial', 'pricing', 'solutions', 'home', 'contact', 'enterprise', 'reseller', 'demo'].includes(activePage);
+  const pageMeta = PAGE_SEO_MAP[activePage] || { path: '/', label: 'WatsBuy', indexable: true };
+  const canonicalUrl = `${SITE_ORIGIN}${pageMeta.path}`;
+  const fullTitle = normalizePageTitle(title);
+  const robotsContent = pageMeta.indexable ? 'index, follow' : 'noindex, follow';
+  const structuredData = buildStructuredData(activePage, fullTitle, description, canonicalUrl);
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} — WatsBuy</title>
-  <meta name="description" content="${description}">
+  <title>${escapeAttr(fullTitle)}</title>
+  <meta name="description" content="${escapeAttr(description)}">
+  <meta name="robots" content="${robotsContent}">
+  <link rel="canonical" href="${canonicalUrl}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WatsBuy">
+  <meta property="og:title" content="${escapeAttr(fullTitle)}">
+  <meta property="og:description" content="${escapeAttr(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:image" content="${OG_IMAGE_URL}">
+  <meta property="og:image:alt" content="WatsBuy WhatsApp conversational storefront showcase">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeAttr(fullTitle)}">
+  <meta name="twitter:description" content="${escapeAttr(description)}">
+  <meta name="twitter:image" content="${OG_IMAGE_URL}">
   <link rel="icon" type="image/png" href="assets/images/watsbuy-mark.png">
   <link rel="stylesheet" href="assets/css/style.css">
+${structuredData}
   ${extraHead}
 </head>
 <body>
@@ -594,6 +785,8 @@ ${extraScripts}
 }
 
 module.exports = {
+  SITE_ORIGIN,
+  PAGE_SEO_MAP,
   wrapPage,
   renderNav,
   renderFooter,

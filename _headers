@@ -1,0 +1,29 @@
+/references/*.html
+  X-Robots-Tag: noindex, nofollow
+
+/references/*.docx
+  X-Robots-Tag: noindex, nofollow
+
+/references/*.pptx
+  X-Robots-Tag: noindex, nofollow
+
+/references/*.zip
+  X-Robots-Tag: noindex, nofollow
+
+/references/*.txt
+  X-Robots-Tag: noindex, nofollow
+
+/references/help_center_source/*
+  X-Robots-Tag: noindex, nofollow
+
+/references/why_source/*
+  X-Robots-Tag: noindex, nofollow
+
+/render_hero.html
+  X-Robots-Tag: noindex, nofollow
+
+/render_why_watsbuy.html
+  X-Robots-Tag: noindex, nofollow
+
+/api/*
+  X-Robots-Tag: noindex, nofollow

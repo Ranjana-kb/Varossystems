@@ -35,7 +35,7 @@ const solutionsBody = `
   <!-- Section 1: Retail & D2C (#retail) -->
   <section class="section" id="retail">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:36px;align-items:center;">
+      <div class="split-grid-2 split-wide-left">
         <div>
           <span class="section-kicker">Direct to Consumer</span>
           <h2 style="font-size:30px;letter-spacing:-1px;margin:0 0 10px;color:var(--navy);font-weight:850;">
@@ -86,7 +86,7 @@ const solutionsBody = `
       </div>
 
       <!-- Retail & D2C Actions -->
-      <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      <div class="section-actions-end">
         <a class="btn btn-primary" href="contact.html#enquiry">Get Started</a>
         <a class="btn btn-outline" href="trial.html?interest=Retail" onclick="openTrialModal('Retail &amp; D2C Brands', event)">7 Day Free Trial</a>
       </div>
@@ -178,7 +178,7 @@ const solutionsBody = `
       </div>
 
       <!-- Wholesalers & Distributors Actions -->
-      <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      <div class="section-actions-end">
         <a class="btn btn-primary" href="contact.html#enquiry">Get Started</a>
         <a class="btn btn-outline" href="trial.html?interest=Wholesale" onclick="openTrialModal('Wholesalers &amp; Distributors', event)">7 Day Free Trial</a>
       </div>
@@ -188,7 +188,7 @@ const solutionsBody = `
   <!-- Section 3: Multi-Store Businesses (#multi-store) -->
   <section class="section" id="multi-store">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;">
+      <div class="split-grid-2">
         <div>
           <span class="section-kicker">Franchises &amp; Retail Chains</span>
           <h2 style="font-size:30px;letter-spacing:-1px;margin:0 0 14px;color:var(--navy);font-weight:850;">
@@ -234,7 +234,7 @@ const solutionsBody = `
       </div>
 
       <!-- Multi-Store & Retail Chains Actions -->
-      <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:28px;">
+      <div class="section-actions-end">
         <a class="btn btn-primary" href="enterprise.html#enquiry">Connect</a>
       </div>
     </div>
@@ -243,7 +243,7 @@ const solutionsBody = `
   <!-- Section 4: Growing SMBs (#smb) -->
   <section class="section section-soft" id="smb">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;">
+      <div class="split-grid-2">
         <div style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;">
           <div style="font-weight:800;font-size:13.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
             <span>🚀</span> <span>Turnkey Onboarding in 48 Hours</span>
@@ -288,7 +288,7 @@ const solutionsBody = `
       </div>
 
       <!-- Growing SMBs Actions -->
-      <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:28px;">
+      <div class="section-actions-end">
         <a class="btn btn-primary" href="enterprise.html#enquiry">Connect</a>
       </div>
     </div>
@@ -322,7 +322,7 @@ const solutionsBody = `
       </div>
 
       <!-- Enterprise Scale Actions -->
-      <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      <div class="section-actions-end">
         <a class="btn btn-outline" href="enterprise.html">Explore Dedicated Enterprise Architecture →</a>
         <a class="btn btn-primary" href="enterprise.html#enquiry">Connect</a>
       </div>
@@ -882,6 +882,7 @@ const pricingBody = `
 const pricingScripts = `
   <script>
     (function () {
+      const BASE_CURRENCY = 'USD';
       const BASE_USD_PLANS = {
         basic: 49,
         growth: 99,
@@ -890,64 +891,49 @@ const pricingScripts = `
       const ANNUAL_MULTIPLIER = 0.90;
       const STORAGE_CURRENCY_KEY = 'watsbuy_selected_currency';
       const STORAGE_RATES_KEY = 'watsbuy_fx_rates_cache';
-      const RATES_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
+      // Supported currencies from FreeCurrencyAPI (https://freecurrencyapi.com/)
       const CURRENCY_CATALOG = [
         { code: 'USD', name: 'US Dollar', symbol: '$', locale: 'en-US' },
         { code: 'INR', name: 'Indian Rupee', symbol: '₹', locale: 'en-IN' },
-        { code: 'AED', name: 'UAE Dirham', symbol: 'د.إ', locale: 'en-US' },
         { code: 'EUR', name: 'Euro', symbol: '€', locale: 'en-IE' },
         { code: 'GBP', name: 'British Pound', symbol: '£', locale: 'en-GB' },
-        { code: 'SAR', name: 'Saudi Riyal', symbol: '﷼', locale: 'en-US' },
         { code: 'SGD', name: 'Singapore Dollar', symbol: 'S$', locale: 'en-SG' },
         { code: 'AUD', name: 'Australian Dollar', symbol: 'A$', locale: 'en-AU' },
         { code: 'CAD', name: 'Canadian Dollar', symbol: 'CA$', locale: 'en-CA' },
-        { code: 'QAR', name: 'Qatari Riyal', symbol: 'QR', locale: 'en-US' },
-        { code: 'OMR', name: 'Omani Rial', symbol: 'OMR', locale: 'en-US' },
-        { code: 'KWD', name: 'Kuwaiti Dinar', symbol: 'KD', locale: 'en-US' },
-        { code: 'BHD', name: 'Bahraini Dinar', symbol: 'BD', locale: 'en-US' },
-        { code: 'MYR', name: 'Malaysian Ringgit', symbol: 'RM', locale: 'en-MY' },
-        { code: 'IDR', name: 'Indonesian Rupiah', symbol: 'Rp', locale: 'id-ID' },
-        { code: 'PHP', name: 'Philippine Peso', symbol: '₱', locale: 'en-PH' },
-        { code: 'ZAR', name: 'South African Rand', symbol: 'R', locale: 'en-ZA' },
-        { code: 'NGN', name: 'Nigerian Naira', symbol: '₦', locale: 'en-NG' },
-        { code: 'KES', name: 'Kenyan Shilling', symbol: 'KSh', locale: 'en-KE' },
-        { code: 'EGP', name: 'Egyptian Pound', symbol: 'E£', locale: 'en-US' },
-        { code: 'BRL', name: 'Brazilian Real', symbol: 'R$', locale: 'pt-BR' },
-        { code: 'MXN', name: 'Mexican Peso', symbol: 'MX$', locale: 'es-MX' },
-        { code: 'CHF', name: 'Swiss Franc', symbol: 'CHF', locale: 'de-CH' },
         { code: 'JPY', name: 'Japanese Yen', symbol: '¥', locale: 'ja-JP' },
-        { code: 'KRW', name: 'South Korean Won', symbol: '₩', locale: 'ko-KR' },
-        { code: 'VND', name: 'Vietnamese Dong', symbol: '₫', locale: 'vi-VN' },
-        { code: 'THB', name: 'Thai Baht', symbol: '฿', locale: 'th-TH' },
-        { code: 'BDT', name: 'Bangladeshi Taka', symbol: '৳', locale: 'en-BD' },
-        { code: 'LKR', name: 'Sri Lankan Rupee', symbol: 'Rs', locale: 'en-LK' },
-        { code: 'PKR', name: 'Pakistani Rupee', symbol: 'Rs', locale: 'en-PK' },
-        { code: 'NPR', name: 'Nepalese Rupee', symbol: 'रू', locale: 'en-NP' },
-        { code: 'NZD', name: 'New Zealand Dollar', symbol: 'NZ$', locale: 'en-NZ' },
-        { code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$', locale: 'en-HK' },
         { code: 'CNY', name: 'Chinese Yuan', symbol: '¥', locale: 'zh-CN' },
-        { code: 'TWD', name: 'New Taiwan Dollar', symbol: 'NT$', locale: 'zh-TW' },
+        { code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$', locale: 'en-HK' },
+        { code: 'NZD', name: 'New Zealand Dollar', symbol: 'NZ$', locale: 'en-NZ' },
+        { code: 'CHF', name: 'Swiss Franc', symbol: 'CHF', locale: 'de-CH' },
         { code: 'SEK', name: 'Swedish Krona', symbol: 'kr', locale: 'sv-SE' },
         { code: 'NOK', name: 'Norwegian Krone', symbol: 'kr', locale: 'nb-NO' },
         { code: 'DKK', name: 'Danish Krone', symbol: 'kr', locale: 'da-DK' },
         { code: 'PLN', name: 'Polish Zloty', symbol: 'zł', locale: 'pl-PL' },
-        { code: 'TRY', name: 'Turkish Lira', symbol: '₺', locale: 'tr-TR' },
-        { code: 'ILS', name: 'Israeli New Shekel', symbol: '₪', locale: 'en-US' },
         { code: 'CZK', name: 'Czech Koruna', symbol: 'Kč', locale: 'cs-CZ' },
         { code: 'HUF', name: 'Hungarian Forint', symbol: 'Ft', locale: 'hu-HU' },
         { code: 'RON', name: 'Romanian Leu', symbol: 'lei', locale: 'ro-RO' },
-        { code: 'COP', name: 'Colombian Peso', symbol: 'COL$', locale: 'es-CO' },
-        { code: 'CLP', name: 'Chilean Peso', symbol: 'CLP$', locale: 'es-CL' },
-        { code: 'ARS', name: 'Argentine Peso', symbol: 'AR$', locale: 'es-AR' },
-        { code: 'PEN', name: 'Peruvian Sol', symbol: 'S/', locale: 'es-PE' },
-        { code: 'UAH', name: 'Ukrainian Hryvnia', symbol: '₴', locale: 'uk-UA' }
+        { code: 'BGN', name: 'Bulgarian Lev', symbol: 'лв', locale: 'bg-BG' },
+        { code: 'HRK', name: 'Croatian Kuna', symbol: 'kn', locale: 'hr-HR' },
+        { code: 'ISK', name: 'Icelandic Króna', symbol: 'kr', locale: 'is-IS' },
+        { code: 'RUB', name: 'Russian Ruble', symbol: '₽', locale: 'ru-RU' },
+        { code: 'TRY', name: 'Turkish Lira', symbol: '₺', locale: 'tr-TR' },
+        { code: 'ILS', name: 'Israeli New Shekel', symbol: '₪', locale: 'en-US' },
+        { code: 'BRL', name: 'Brazilian Real', symbol: 'R$', locale: 'pt-BR' },
+        { code: 'MXN', name: 'Mexican Peso', symbol: 'MX$', locale: 'es-MX' },
+        { code: 'IDR', name: 'Indonesian Rupiah', symbol: 'Rp', locale: 'id-ID' },
+        { code: 'MYR', name: 'Malaysian Ringgit', symbol: 'RM', locale: 'en-MY' },
+        { code: 'PHP', name: 'Philippine Peso', symbol: '₱', locale: 'en-PH' },
+        { code: 'THB', name: 'Thai Baht', symbol: '฿', locale: 'th-TH' },
+        { code: 'KRW', name: 'South Korean Won', symbol: '₩', locale: 'ko-KR' },
+        { code: 'ZAR', name: 'South African Rand', symbol: 'R', locale: 'en-ZA' }
       ];
 
       let currencies = CURRENCY_CATALOG.slice();
       let billingCycle = 'monthly';
       let selectedCurrency = 'USD';
       let liveRates = { USD: 1 };
+      let loadedDateKey = '';
       let ratesState = 'idle'; // idle | loading | ready | unavailable
       let rateFetchPromise = null;
       let focusedOptionIndex = -1;
@@ -1061,10 +1047,12 @@ const pricingScripts = `
         }
       }
 
-      function formatExchangeRate(rate) {
-        if (rate >= 100) return rate.toFixed(2);
-        if (rate >= 1) return rate.toFixed(4);
-        return rate.toFixed(6);
+      function getTodayDateKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
       }
 
       function readCachedRates() {
@@ -1072,10 +1060,10 @@ const pricingScripts = `
         if (!raw) return null;
         try {
           const parsed = JSON.parse(raw);
-          if (!parsed || !parsed.rates || !parsed.fetchedAt) return null;
-          if (Date.now() - parsed.fetchedAt > RATES_CACHE_TTL_MS) return null;
+          if (!parsed || !parsed.rates || parsed.dateKey !== getTodayDateKey()) return null;
+          if (parsed.base && parsed.base !== BASE_CURRENCY) return null;
           if (typeof parsed.rates !== 'object' || Object.keys(parsed.rates).length < 2) return null;
-          parsed.rates.USD = 1;
+          parsed.rates[BASE_CURRENCY] = 1;
           return parsed.rates;
         } catch (_) {
           return null;
@@ -1084,7 +1072,7 @@ const pricingScripts = `
 
       function normalizeExternalRates(json) {
         if (!json || typeof json !== 'object') return null;
-        const raw = json.rates || json.conversion_rates;
+        const raw = json.data || json.rates || json.conversion_rates;
         if (!raw || typeof raw !== 'object') return null;
         const clean = {};
         Object.keys(raw).forEach(function (code) {
@@ -1093,15 +1081,18 @@ const pricingScripts = `
           if (Number.isFinite(n) && n > 0) clean[code] = n;
         });
         if (Object.keys(clean).length === 0) return null;
-        clean.USD = 1;
+        clean[BASE_CURRENCY] = 1;
         return clean;
       }
 
-      async function fetchJsonWithTimeout(url, timeoutMs) {
+      async function fetchJsonWithTimeout(url, timeoutMs, headers) {
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
         try {
-          const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+          const opts = {};
+          if (controller) opts.signal = controller.signal;
+          if (headers) opts.headers = headers;
+          const res = await fetch(url, opts);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return await res.json();
         } finally {
@@ -1110,12 +1101,14 @@ const pricingScripts = `
       }
 
       async function loadLiveRates() {
-        if (ratesState === 'ready') return true;
+        const todayKey = getTodayDateKey();
+        if (ratesState === 'ready' && loadedDateKey === todayKey) return true;
         if (rateFetchPromise) return rateFetchPromise;
 
         const cached = readCachedRates();
         if (cached) {
           liveRates = cached;
+          loadedDateKey = todayKey;
           ratesState = 'ready';
           mergeExtraIsoCurrencies(liveRates);
           return true;
@@ -1125,19 +1118,26 @@ const pricingScripts = `
         rateFetchPromise = (async function () {
           const endpoints = [];
           if (window.location.protocol !== 'file:') {
-            endpoints.push('/api/exchange-rates');
+            endpoints.push({ url: '/api/exchange-rates?base=' + BASE_CURRENCY });
           }
-          endpoints.push('https://open.er-api.com/v6/latest/USD');
-          endpoints.push('https://api.frankfurter.app/latest?from=USD');
+          if (window.WATSBUY_FREECURRENCY_API_KEY) {
+            endpoints.push({
+              url: 'https://api.freecurrencyapi.com/v1/latest?base_currency=' + BASE_CURRENCY,
+              headers: { apikey: String(window.WATSBUY_FREECURRENCY_API_KEY) }
+            });
+          }
 
           for (let i = 0; i < endpoints.length; i++) {
             try {
-              const data = await fetchJsonWithTimeout(endpoints[i], 6000);
+              const data = await fetchJsonWithTimeout(endpoints[i].url, 8000, endpoints[i].headers);
               const normalized = normalizeExternalRates(data);
               if (normalized && Object.keys(normalized).length > 1) {
                 liveRates = normalized;
+                loadedDateKey = getTodayDateKey();
                 ratesState = 'ready';
                 safeSetStorage(STORAGE_RATES_KEY, JSON.stringify({
+                  base: BASE_CURRENCY,
+                  dateKey: loadedDateKey,
                   rates: normalized,
                   fetchedAt: Date.now()
                 }));
@@ -1563,7 +1563,7 @@ const enterpriseBody = `
   <!-- Approach Banner -->
   <section class="section section-soft" id="approach">
     <div class="container">
-      <div style="background:var(--navy);color:#fff;border-radius:22px;padding:48px 36px;text-align:center;box-shadow:var(--shadow-md);">
+      <div class="enterprise-approach-banner">
         <h2 style="font-size:clamp(26px,3.5vw,38px);color:#fff;letter-spacing:-1.2px;margin:0 0 14px;">
           Your Business. Your Workflows. <br><span class="text-green">One Unified Platform.</span>
         </h2>
@@ -1584,15 +1584,15 @@ const enterpriseBody = `
         <p>WatsBuy acts as the intelligent conversational layer connecting your legacy systems directly to the customer on WhatsApp.</p>
       </div>
 
-      <div style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow-sm);max-width:960px;margin:0 auto;">
-        <div style="display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:14px;align-items:center;text-align:center;">
+      <div class="arch-diagram-card">
+        <div class="arch-flow-grid">
           <div style="background:var(--grey-bg);border:1px solid var(--line);border-radius:12px;padding:16px;">
             <div style="font-size:22px;margin-bottom:6px;">🏬</div>
             <strong style="display:block;font-size:13px;color:var(--navy);">Enterprise ERP / WMS</strong>
             <small style="color:var(--slate);font-size:10.5px;">SAP · Oracle · Tally · Zoho</small>
           </div>
 
-          <div style="font-size:18px;color:var(--green);font-weight:800;">⇄</div>
+          <div class="arch-flow-arrow">⇄</div>
 
           <div style="background:var(--navy);color:#fff;border-radius:14px;padding:20px;">
             <div style="font-size:22px;margin-bottom:6px;">⚡</div>
@@ -1600,7 +1600,7 @@ const enterpriseBody = `
             <small style="color:var(--mint-accent);font-size:11.5px;">Business Logic · Order Routing · Flows</small>
           </div>
 
-          <div style="font-size:18px;color:var(--green);font-weight:800;">⇄</div>
+          <div class="arch-flow-arrow">⇄</div>
 
           <div style="background:var(--grey-bg);border:1px solid var(--line);border-radius:12px;padding:16px;">
             <div style="font-size:22px;margin-bottom:6px;">📱</div>
@@ -1609,7 +1609,7 @@ const enterpriseBody = `
           </div>
         </div>
 
-        <div style="border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left;font-size:12.5px;color:var(--slate);">
+        <div class="arch-features-grid">
           <div>
             <strong style="color:var(--navy);display:block;margin-bottom:4px;">1. Real-Time Stock Feeds</strong>
             Inventory balances synchronize instantly from your ERP so shoppers never see out-of-stock items.
@@ -1630,7 +1630,7 @@ const enterpriseBody = `
   <!-- Enterprise Lead Form Section (#enquiry) -->
   <section class="section section-soft" id="enquiry">
     <div class="container">
-      <div style="display:grid;grid-template-columns:0.95fr 1.05fr;gap:40px;align-items:start;">
+      <div class="split-grid-2 split-form">
         <div>
           <div class="eyebrow" style="margin-bottom:10px;"><span class="dot"></span> LET'S BUILD YOUR SOLUTION</div>
           <h2 style="font-size:clamp(28px,3.2vw,38px);color:var(--navy);letter-spacing:-1.2px;margin:0 0 16px;">

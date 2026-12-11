@@ -221,7 +221,7 @@ const indexBody = `
   </section>
 `;
 
-fs.writeFileSync('index.html', wrapPage('The WhatsApp-Based E-Commerce SaaS Platform', 'Turn WhatsApp into your complete digital storefront. Showcase catalogues, answer customer queries, and take in-chat orders.', 'home', indexBody), 'utf8');
+fs.writeFileSync('index.html', wrapPage('WatsBuy — The WhatsApp-Based E-Commerce SaaS Platform', 'Turn WhatsApp into a powerful digital storefront with WatsBuy. Showcase product catalogues, automate sales engagement, and accept in-chat orders and payments.', 'home', indexBody), 'utf8');
 console.log('Saved index.html');
 
 
@@ -509,10 +509,10 @@ const whyBody = `
   <!-- Enterprise Trust & Governance -->
   <section class="section">
     <div class="container">
-      <div style="background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%); color: #FFFFFF; border-radius: 18px; padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow);">
-        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+      <div class="compliance-banner">
+        <div class="compliance-banner-inner">
           <div style="width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.12);display:grid;place-items:center;font-size:24px;flex-shrink:0;">⬡</div>
-          <div style="flex:1;min-width:280px;">
+          <div class="compliance-banner-body">
             <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:var(--mint-accent);text-transform:uppercase;margin-bottom:4px;">
               Enterprise Trust &amp; Governance
             </div>
